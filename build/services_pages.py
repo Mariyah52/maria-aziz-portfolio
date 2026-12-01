@@ -12,6 +12,34 @@ from growth_pages import _card_grid, _faq, DEV_PATH
 e = html.escape
 
 
+
+SERVICES_FAQ = [
+    ("Which service should I start with?",
+     "Most businesses start with a WhatsApp chatbot that answers enquiries and captures leads. Once that is "
+     "running and you can see the leads arriving, the next step is usually quotations, automatic follow-ups, "
+     "a dashboard, or a connection to an ERP."),
+    ("How long does a build take?",
+     "Starter builds go live in one to two weeks. A full build with quotations, follow-ups and a dashboard "
+     "takes two to four weeks. A project with an ERP or billing platform behind it takes six to ten weeks, "
+     "and the timeline is agreed before any work starts."),
+    ("Do you use the official WhatsApp Business Platform?",
+     "Yes. Every build runs on Meta's official WhatsApp Business Platform, with Meta's business verification "
+     "completed as part of the project. Unofficial tools put your number at risk of being blocked; this does not."),
+    ("Who actually builds the system?",
+     "Maria Aziz, the founder of IMADI Tech, designs and builds each project herself in Karachi, using Python, "
+     "FastAPI, React, PostgreSQL and Meta's APIs. You deal with the person doing the work, not an account manager."),
+    ("Do I keep control of my WhatsApp number and data?",
+     "Yes. The WhatsApp number, the hosting account and the data stay in your business's name. IMADI Tech "
+     "builds and supports the system on infrastructure chosen with you."),
+]
+
+
+def _faq_html():
+    return "".join(
+        f'<details class="faq-item"><summary>{q}</summary><p>{a}</p></details>'
+        for q, a in SERVICES_FAQ)
+
+
 def _siblings(slug):
     """Link each service page to the other services and to the work behind
     them, so no service page is a dead end for a crawler or a reader."""
@@ -259,14 +287,22 @@ def services_hub():
             <p><a href="/whatsapp-chatbot-developer-pakistan/#pricing">Pakistan</a> · <a href="/whatsapp-automation/dubai-uae/#pricing">Dubai & UAE</a> ·
             <a href="/whatsapp-automation/united-kingdom/#pricing">United Kingdom</a> · <a href="/whatsapp-automation/canada/#pricing">Canada</a></p>
         </section>
+
+        <section class="wrap section">
+            <div class="section-head"><div class="eyebrow">FAQ</div><h2>Questions about IMADI Tech services</h2></div>
+            <div class="faq-list">''' + _faq_html() + '''</div>
+        </section>
 '''
     ld = [
         {"@type": "ItemList", "@id": SITE_URL + "/services/#list", "name": "IMADI Tech services",
          "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t, "url": SITE_URL + u} for i, (u, t, _) in enumerate(HUB)]},
+        {"@type": "FAQPage", "@id": SITE_URL + "/services/#faq",
+         "mainEntity": [{"@type": "Question", "name": q,
+                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SERVICES_FAQ]},
         breadcrumb([("Home", "/"), ("Services", "/services/")]),
     ]
-    write("/services/index.html", page("Services: WhatsApp, Marketing & Automation | IMADI Tech",
-                                       "IMADI Tech services: WhatsApp chatbots, Instagram and Facebook marketing bots, email follow-up automation and custom ERP software, from Karachi.",
+    write("/services/index.html", page("WhatsApp Chatbot, AI Automation & ERP Services in Karachi",
+                                       "WhatsApp chatbots, lead follow-up, Instagram and email automation, and custom ERP software, built by Maria Aziz in Karachi for clients in four countries.",
                                        "/services/", body, ld=ld))
     return "/services/"
 

@@ -488,8 +488,8 @@ def build():
         "/whatsapp-automation/", SERVICE_BODY + growth_pages.industry_links() + aeo_pages.service_faq_section(),
         ld=SERVICE_LD + [aeo_pages.SERVICE_FAQ_LD]))
     write("/faq/index.html", page(
-        "WhatsApp Chatbot FAQ | IMADI Tech, Karachi",
-        "Answers about WhatsApp chatbots and lead automation from IMADI Tech: cost, setup time, quotations, Instagram and your WhatsApp number.",
+        "WhatsApp Automation FAQ \u2014 Cost, Timeline & How It Works",
+        "Answers on what a WhatsApp chatbot costs, how long a build takes, Meta's own message charges, quotations, Instagram, and what happens after launch.",
         "/faq/", faq_body() + related(
             ("/whatsapp-automation/", "WhatsApp chatbots and lead automation"),
             ("/what-is-whatsapp-automation/", "Plain-language definitions"),

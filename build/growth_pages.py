@@ -121,10 +121,40 @@ INDUSTRIES = [
     {
         "slug": "dubai-uae",
         "nav": "Dubai & UAE",
-        "title": "WhatsApp Automation for Dubai & UAE Businesses | IMADI Tech",
-        "description": "WhatsApp chatbots and lead follow-up for UAE businesses: instant replies to ad enquiries, quotations, follow-ups and a lead dashboard, built remotely.",
+        "title": "AI WhatsApp Chatbot & Automation in Dubai, UAE | IMADI Tech",
+        "description": "AI WhatsApp chatbots for Dubai and UAE businesses: instant English and Arabic replies, quotations, follow-ups and a lead dashboard. From AED 2,200.",
         "eyebrow": "WhatsApp automation · Dubai & UAE",
-        "h1": "WhatsApp automation for businesses in Dubai and the UAE",
+        "h1": "AI-powered WhatsApp chatbot and automation for Dubai and UAE businesses",
+        "extra": """
+        <section class="wrap section">
+            <div class="section-head"><div class="eyebrow">In dirhams</div><h2>What it costs in AED</h2>
+            <p class="section-intro">The prices above are quoted in US dollars. These are the approximate dirham equivalents, so you can judge the budget without converting.</p></div>
+            <ul style="line-height:1.9;">
+                <li><strong>Starter</strong> &mdash; about AED 2,200, live in one to two weeks</li>
+                <li><strong>Core</strong> &mdash; about AED 5,500 to AED 10,300, two to four weeks</li>
+                <li><strong>System</strong> &mdash; from about AED 23,900, six to ten weeks</li>
+                <li><strong>Monthly support</strong> &mdash; from about AED 440</li>
+            </ul>
+            <p>Meta's own per-message charges are billed to your business by Meta and are separate from these figures.</p>
+        </section>
+
+        <section class="wrap section">
+            <div class="section-head"><div class="eyebrow">Who it suits</div><h2>Which UAE businesses use WhatsApp automation</h2></div>
+            <p>It fits any business where the sale starts with a WhatsApp message:</p>
+            <ul style="line-height:1.9;">
+                <li><strong>Building materials and trading companies</strong> &mdash; getting a quotation out fast, and following up before the buyer goes to another supplier.</li>
+                <li><strong>Marketing and media agencies</strong> &mdash; answering ad enquiries within seconds and passing the serious ones to the sales team.</li>
+                <li><strong>Furniture, kitchens and interiors</strong> &mdash; collecting measurements and photos in the chat, then booking the site visit.</li>
+                <li><strong>Logistics and delivery</strong> &mdash; shipment updates and booking requests, without staff typing the same reply all day.</li>
+            </ul>
+        </section>
+
+        <section class="wrap section">
+            <div class="section-head"><div class="eyebrow">Language and working hours</div><h2>English and Arabic, on your business day</h2></div>
+            <p>The assistant replies in whichever language the customer writes in. Someone can open in Arabic, switch to English halfway, and the conversation still follows. Your team reads every chat in one dashboard whichever language it came in.</p>
+            <p>Karachi is one hour behind Dubai, so the working day overlaps almost completely. Projects run over WhatsApp, email and video calls, and you see a working demo before paying for the full build.</p>
+        </section>
+""",
         "intro": ("In the UAE, customers expect a fast reply on WhatsApp, often in English, sometimes in Arabic. "
                   "IMADI Tech builds AI assistants and follow-up automation that answer every inquiry from your ads instantly, "
                   "qualify the lead, send a quotation, and keep following up, with every lead visible in one dashboard."),
@@ -365,6 +395,7 @@ def industry_page(ind, projects_by_slug):
             <div class="grid two">{proof}</div>
         </section>
 {_pricing(ind["slug"]) if ind["slug"] in PRICING else ""}
+{ind.get("extra", "")}
         <section class="wrap section">
             <div class="section-head"><div class="eyebrow">FAQ</div><h2>Common questions</h2></div>
             <div class="faq-list">{_faq(ind["faq"])}</div>
@@ -827,7 +858,7 @@ def developer_page(projects_by_slug):
         breadcrumb([("Home", "/"), ("WhatsApp chatbot developer", DEV_PATH)]),
     ]
     write(DEV_PATH + "index.html", page(
-        "WhatsApp Chatbot Developer in Pakistan | Maria Aziz",
-        "Maria Aziz, founder of IMADI Tech in Karachi, builds WhatsApp chatbots, lead automation, marketing bots and custom ERP with Python, FastAPI and Meta APIs.",
+        "WhatsApp Chatbot Developer in Pakistan \u2014 From PKR 55,000",
+        "Maria Aziz builds WhatsApp chatbots on the official Business Platform: lead capture, orders, quotations and dashboards. Starter builds from PKR 55,000.",
         DEV_PATH, body, ld=ld))
     return DEV_PATH
