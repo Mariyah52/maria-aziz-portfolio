@@ -152,7 +152,7 @@ INDUSTRIES = [
         <section class="wrap section">
             <div class="section-head"><div class="eyebrow">Language and working hours</div><h2>English and Arabic, on your business day</h2></div>
             <p>The assistant replies in whichever language the customer writes in. Someone can open in Arabic, switch to English halfway, and the conversation still follows. Your team reads every chat in one dashboard whichever language it came in.</p>
-            <p>Karachi is one hour behind Dubai, so the working day overlaps almost completely. Projects run over WhatsApp, email and video calls, and you see a working demo before paying for the full build.</p>
+            <p>Karachi is one hour behind Dubai, so the working day overlaps almost completely. I have visited Dubai several times and I know how business is done there. Projects run over WhatsApp, email and video calls, and you see a working demo before paying for the full build.</p>
         </section>
 """,
         "intro": ("In the UAE, customers expect a fast reply on WhatsApp, often in English, sometimes in Arabic. "
