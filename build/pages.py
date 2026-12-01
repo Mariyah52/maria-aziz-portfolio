@@ -769,13 +769,8 @@ write("/case-study/index.html", page(
     extra_scripts=case_study_scripts,
 ))
 
-# Old pages from the earlier site. They now point visitors and Google to the current pages.
-for old, new, label in [("/now/", "/about/", "About"), ("/research/", "/work/", "Work"), ("/solutions/", "/services/", "Services")]:
-    write(old + "index.html", f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>Moved | IMADI Tech</title><meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://www.imadi.tech{new}"><meta http-equiv="refresh" content="0; url={new}">
-<script>location.replace("{new}")</script></head>
-<body><p>This page has moved to <a href="{new}">{label}</a>.</p></body></html>""")
+# Old pages from the earlier site are written at the end of this file, under
+# RETIRED URL STUBS.
 
 
 # ---------------------------------------------------------------- MEDIA ----
@@ -947,5 +942,31 @@ Disallow:
 Sitemap: {SITE_URL_PLACEHOLDER}/sitemap.xml
 """
 write("/robots.txt", robots_txt)
+
+# ------------------------------------------------- RETIRED URL STUBS ----
+# Old paths that no longer have a page of their own. A real 301 would be
+# better and has to be set as a redirect rule in Cloudflare, because the
+# Worker serves these files before any rule at the origin can fire.
+#
+# Until then these stubs consolidate the old URL into its replacement, with
+# a canonical and a zero-second refresh. Deliberately NO noindex: noindex
+# alongside a canonical is a contradiction, and the risk is that the
+# noindex carries across to the canonical target, which here would mean
+# telling Google not to index /about/, /work/ and /services/.
+RETIRED = {
+    "/now/": ("/about/", "About"),
+    "/research/": ("/work/", "Work"),
+    "/solutions/": ("/services/", "Services"),
+}
+
+for _old, (_new, _label) in RETIRED.items():
+    write(_old + "index.html", (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">\n'
+        f'<title>Moved to {_label} | IMADI Tech</title>\n'
+        f'<link rel="canonical" href="{SITE_URL}{_new}">\n'
+        f'<meta http-equiv="refresh" content="0; url={_new}">\n'
+        f'<script>location.replace("{_new}")</script></head>\n'
+        f'<body><p>This page has moved to <a href="{_new}">{_label}</a>.</p></body></html>\n'
+    ))
 
 print("\\nAll pages generated.")
