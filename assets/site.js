@@ -28,6 +28,29 @@
         });
     });
 
+    // Every way someone can actually get in touch counts as a lead, whether or not
+    // the link happens to carry data-track. generate_lead is GA4's own recommended
+    // event name, so it can be marked as a key event in GA4 without renaming anything.
+    function leadMethod(href) {
+        if (/wa\.me|api\.whatsapp|web\.whatsapp/i.test(href)) return 'whatsapp';
+        if (/^mailto:/i.test(href)) return 'email';
+        if (/^tel:/i.test(href)) return 'phone';
+        return '';
+    }
+    function sendLead(method, where) {
+        var detail = { method: method, link_location: where, page_path: location.pathname };
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', detail);
+        window.dataLayer.push(Object.assign({ event: 'generate_lead' }, detail));
+        window.dispatchEvent(new CustomEvent('imadi:conversion-event', { detail: detail }));
+    }
+    document.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest && ev.target.closest('a[href]');
+        if (!a) return;
+        var method = leadMethod(a.getAttribute('href') || '');
+        if (!method) return;
+        sendLead(method, a.getAttribute('data-track') || a.closest('section') && a.closest('section').id || 'body');
+    }, true);
+
     // Project enquiry form: "Send Enquiry" emails the details to Maria (via FormSubmit,
     // no server of our own needed); "Send on WhatsApp" opens WhatsApp with the same text.
     // FormSubmit sends a one-time "Activate" email to ENQUIRY_EMAIL on the first enquiry.

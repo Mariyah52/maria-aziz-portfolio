@@ -43,6 +43,41 @@ def clip(text, n=155):
 
 
 # ------------------------------------------------------------ CASE STUDIES --
+# A real screen from the working system, on the case study itself. Each image is
+# a purpose-built demo frame: dummy data, labelled as such on the image, and no
+# client, customer or staff data. Only slugs whose image has been checked are
+# listed here; the two UK ones are held back because they carry the client's own
+# "IMADI" branding, which would add a fourth similar name to the entity problem.
+CASE_SHOTS = {
+    "alico": ("/assets/media/alico-demo.jpg",
+              "The ALICO Business Suite dashboard, with quotations, challans, invoices, stock alerts "
+              "and the ledger in one place. Dummy data."),
+    "company-monitor": ("/assets/media/cm-demo.jpg",
+                        "Branch conversations in one management view, including a lead being moved to a "
+                        "personal number. Dummy data and a simulated WhatsApp connection."),
+    "renaz": ("/assets/media/renaz-demo.jpg",
+              "The ReNaz admin console next to the WhatsApp booking it came from: pickup requests, "
+              "collectors, weight collected and amounts paid. Dummy data."),
+}
+
+
+def _shot(slug):
+    if slug not in CASE_SHOTS:
+        return ""
+    src, caption = CASE_SHOTS[slug]
+    return f'''
+        <section class="wrap section" id="case-shot" style="padding-bottom:0;">
+            <div class="section-head"><div class="eyebrow">The system</div><h2>What it actually looks like</h2></div>
+            <figure style="margin:0;">
+                <a href="{e(src)}" target="_blank" rel="noopener">
+                    <img src="{e(src)}" alt="{e(caption)}" loading="lazy"
+                         style="width:100%;height:auto;border-radius:14px;border:1px solid rgba(0,0,0,.08);display:block;">
+                </a>
+                <figcaption style="color:var(--muted);font-size:.92rem;margin-top:10px;">{e(caption)}</figcaption>
+            </figure>
+        </section>'''
+
+
 def case_study(p):
     slug, name = p["slug"], p["name"]
     short = name.split(":")[0]
@@ -106,7 +141,7 @@ def case_study(p):
                 <span class="case-meta">{e(p.get("client") or "")}</span>
                 <span class="case-meta">{e(p.get("period") or "")}</span>
             </div>
-        </section>{short_box}{letter}
+        </section>{short_box}{_shot(p["slug"])}{letter}
         <section class="wrap" style="padding:20px 0 60px;">
             <div class="card" style="padding:8px 40px;">
                 {para("problem", "The Problem")}

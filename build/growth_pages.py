@@ -683,15 +683,19 @@ def us_page(projects_by_slug):
         f'<a class="card project-card" href="/case-study/{s}/"><h3>{e(projects_by_slug[s]["name"].split(":")[0])}</h3>'
         f'<p>{e(text)}</p><span class="arrow">Read the case study →</span></a>'
         for s, text in US_PROOF if s in projects_by_slug)
-    title = "AI Automation & Custom Business Software | IMADI Tech"
-    description = ("AI lead-response automation and custom ERP software for small and mid-sized "
-                   "businesses, with live client work in the UK, Canada and Kenya.")
-    h1 = "AI automation and custom software for growing businesses"
+    # This page used to target "US & UK", which put it in competition with the
+    # per-country WhatsApp pages. It now owns the work those pages do not:
+    # ERP, billing and custom software. Geography is handled by the market pages,
+    # which it links to below, so no two pages chase the same query.
+    title = "Custom ERP & Business Software Development | IMADI Tech"
+    description = ("Custom ERP, billing and business software built around your own workflow, including "
+                   "13 live modules with UK VAT and 358 automated tests for a logistics client.")
+    h1 = "Custom ERP and business software, built around how you work"
     body = f"""
         <section class="wrap page-hero">
             <div class="eyebrow">AI automation · Custom software · International clients</div>
             <h1>{e(h1)}</h1>
-            <p>IMADI Tech builds systems that answer every inquiry, send quotations, follow up automatically and keep your operations in one place. Our client platforms are live and in daily use in the United Kingdom and Kenya.</p>
+            <p>Some work does not fit a chatbot. When quotes, invoices, stock, ledgers and accounts are spread across separate apps and spreadsheets, what you need is one system built around your actual process. IMADI Tech builds that system, and the platforms below are live and in daily use in the United Kingdom and Kenya.</p>
             <div class="hero-actions" style="margin-top:22px;">
                 <a class="btn primary" href="/contact/?source=us-landing" data-track="us_contact">Book a free 10-minute call</a>
                 <a class="btn" href="mailto:maria@imadi.tech">Email maria@imadi.tech</a>
@@ -711,6 +715,17 @@ def us_page(projects_by_slug):
         <section class="wrap section">
             <div class="section-head"><div class="eyebrow">Proof</div><h2>Live systems for international clients</h2></div>
             <div class="grid three">{proof}</div>
+        </section>
+
+        <section class="wrap section">
+            <div class="section-head"><div class="eyebrow">Looking for WhatsApp instead</div><h2>If the work happens in WhatsApp, start here</h2></div>
+            <p>This page is about the system behind the conversation: ERP, billing, stock and reporting. If what you need is
+            the conversation itself &mdash; orders, enquiries, claims and follow-ups handled inside WhatsApp &mdash; each market
+            has its own page, with the prices and timelines for that country:</p>
+            <p><a href="/whatsapp-chatbot-developer-pakistan/">Pakistan</a> ·
+            <a href="/whatsapp-automation/dubai-uae/">Dubai &amp; UAE</a> ·
+            <a href="/whatsapp-automation/united-kingdom/">United Kingdom</a> ·
+            <a href="/whatsapp-automation/canada/">Canada</a></p>
         </section>
 
         <section class="wrap section">
