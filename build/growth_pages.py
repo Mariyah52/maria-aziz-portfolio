@@ -761,6 +761,7 @@ def build(projects):
     paths.append(us_page(by_slug))
     paths.append(blog_index())
     paths += [blog_post(p) for p in POSTS]
+    paths.append(results_page())
     return paths
 
 
@@ -877,3 +878,140 @@ def developer_page(projects_by_slug):
         "Maria Aziz builds WhatsApp chatbots on the official Business Platform: lead capture, orders, quotations and dashboards. Starter builds from PKR 55,000.",
         DEV_PATH, body, ld=ld))
     return DEV_PATH
+
+
+# ---------------------------------------------------------------------------
+# First-hand data page. Answer engines cite pages that state a number, say
+# where it came from and admit what it does not cover. Every figure below is
+# already published on this site's own case studies - nothing is estimated,
+# modelled or rounded up for effect.
+RESULTS_PATH = "/whatsapp-automation-results/"
+
+RESULTS_ROWS = [
+    ("ALICO Business Suite", "Pakistan", "May 2026",
+     "Daily manual work went from about two hours to about twenty minutes."),
+    ("ERP &amp; Accounting Platform", "United Kingdom", "June 2026",
+     "13 modules and 60 database tables, checked by 358 end-to-end tests against a real PostgreSQL database."),
+    ("SHAH Enterprise Suite", "Pakistan", "July 2026",
+     "Built on the ALICO foundation and adapted for a second business."),
+    ("ReNaz", "Pakistan", "August 2026",
+     "23+ pickups completed through WhatsApp, with one to two new requests a day."),
+    ("WhatsApp Automation &amp; Operations", "United Kingdom", "September 2026",
+     "Commissioned by the ERP client after that platform had been running for three months."),
+    ("AI Commerce Engine", "Kenya", "October 2026",
+     "Running every day, monitored twice daily, with branch-wise stock reporting."),
+    ("FIRMM Traders", "Canada", "November 2026",
+     "79 products published across seven categories."),
+]
+
+RESULTS_FINDINGS = [
+    ("The gain is hours, not sales",
+     "The largest measured change in any of these projects was time, not revenue. ALICO's daily paperwork "
+     "dropped from roughly two hours to roughly twenty minutes. No client has reported a revenue figure, "
+     "and this page does not claim one."),
+    ("Three clients came back for a second project",
+     "The UK logistics client adopted the ERP platform in June 2026 and commissioned a WhatsApp automation "
+     "platform in September. Farmaz'ona agreed a second phase for a WhatsApp booking bot. FIRMM Traders "
+     "agreed a second phase for further partner-brand ranges. A repeat commission is the clearest signal "
+     "available that the first one worked."),
+    ("Nothing has been switched off",
+     "Every platform listed above is still running. The oldest has been in daily use since May 2026. "
+     "Automation that quietly stops being used is a common outcome and it has not happened here yet."),
+    ("Speed problems are usually hosting, not code",
+     "On Farmaz'ona, page times fell from about a second to roughly 300 milliseconds by moving the database "
+     "into the same region as the application. No application code changed."),
+]
+
+RESULTS_FAQ = [
+    ("Does WhatsApp automation actually save time?",
+     "In the one project where the before and after were both measured, yes: ALICO Enterprises went from about "
+     "two hours of daily manual work to about twenty minutes. That is a single business, measured by the client, "
+     "not a controlled study, and it is the only before-and-after figure IMADI Tech has."),
+    ("How many businesses is this based on?",
+     "Seven client platforms, live across Pakistan, the United Kingdom, Canada and Kenya, with the earliest "
+     "running since May 2026. It is a small sample and should be read as first-hand experience rather than research."),
+    ("Do clients come back for more work?",
+     "Three of them have. The UK logistics client commissioned a second platform three months after the first "
+     "went live, and two other clients have agreed second phases."),
+    ("What do these numbers not tell you?",
+     "They do not include revenue, profit or conversion rates, because IMADI Tech does not have access to its "
+     "clients' sales figures. They also cover a small number of businesses in four countries, so they describe "
+     "what happened in these projects rather than what will happen in yours."),
+]
+
+
+def results_page():
+    rows = "".join(
+        f"<tr><td><strong>{n}</strong></td><td>{c}</td><td>{d}</td><td>{w}</td></tr>"
+        for n, c, d, w in RESULTS_ROWS)
+    findings = "".join(
+        f'<div class="card"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in RESULTS_FINDINGS)
+    title = "WhatsApp Automation Results: Data From 7 Live Builds"
+    description = ("First-hand numbers from seven live client platforms in Pakistan, the UK, Canada and Kenya: "
+                   "time saved, tests run, products published and repeat commissions.")
+    h1 = "What seven live automation projects actually changed"
+    body = f"""
+        <section class="wrap page-hero">
+            <div class="eyebrow">First-hand data · Updated December 2026</div>
+            <h1>{e(h1)}</h1>
+            <p><strong>Across seven client platforms built by IMADI Tech and live since May 2026, the clearest
+            measured result is time rather than money: one client's daily paperwork fell from about two hours to
+            about twenty minutes. Three clients commissioned a second project after the first went live, and none
+            of the seven systems has been switched off.</strong></p>
+            <p>Most pages about automation quote industry averages from somebody else's report. The figures below
+            are from projects IMADI Tech built and still supports. Where a number is missing, it is missing because
+            it was never measured, not because it was disappointing.</p>
+        </section>
+
+        <section class="wrap section">
+            <div class="section-head"><div class="eyebrow">The projects</div><h2>Seven platforms, four countries</h2></div>
+            <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:.97rem;">
+                <thead><tr style="text-align:left;border-bottom:2px solid rgba(0,0,0,.12);">
+                    <th style="padding:10px 12px;">Project</th><th style="padding:10px 12px;">Country</th>
+                    <th style="padding:10px 12px;">Live since</th><th style="padding:10px 12px;">What was measured</th>
+                </tr></thead>
+                <tbody>{rows}</tbody>
+            </table></div>
+            <p style="margin-top:14px;color:var(--muted);font-size:.93rem;">Each project links to a full case study
+            from the <a href="/work/">work page</a>.</p>
+        </section>
+
+        <section class="wrap section">
+            <div class="section-head"><div class="eyebrow">What the projects show</div><h2>Four things worth saying plainly</h2></div>
+            <div class="grid two">{findings}</div>
+        </section>
+
+        <section class="wrap section">
+            <div class="section-head"><div class="eyebrow">Method</div><h2>How these numbers were collected, and what they are not</h2></div>
+            <p>Every figure comes from a project IMADI Tech built. Counts such as modules, tests, products and
+            services are taken from the delivered systems. The time saving at ALICO and the pickup numbers at ReNaz
+            were reported by those clients. Dates are the month each system went into daily use.</p>
+            <p>This is not a study. Seven businesses in four countries is a small sample, the projects are not
+            comparable to each other, and there is no control group. There are no revenue or conversion figures
+            here because IMADI Tech does not have access to clients' sales data. Anyone quoting this page should
+            quote it as the first-hand experience of one studio, which is what it is.</p>
+            <p>Questions about any figure: <a href="/contact/">get in touch</a>.</p>
+        </section>
+
+        <section class="wrap section">
+            <div class="section-head"><div class="eyebrow">FAQ</div><h2>Common questions about these results</h2></div>
+            <div class="faq-list">{_faq(RESULTS_FAQ)}</div>
+        </section>
+"""
+    ld = [
+        {"@type": "Article", "@id": SITE_URL + RESULTS_PATH + "#article",
+         "headline": h1, "description": description, "datePublished": "2026-12-01",
+         "dateModified": "2026-12-01", "author": {"@id": PERSON_ID}, "publisher": {"@id": ORG_ID},
+         "isAccessibleForFree": True,
+         "about": [{"@type": "Thing", "name": n} for n in
+                   ("WhatsApp automation", "Business process automation", "Custom ERP software")],
+         "mentions": [{"@type": "Thing", "name": n} for n in
+                      ("WhatsApp Business Platform", "Pakistan", "United Kingdom", "Canada", "Kenya")]},
+        {"@type": "FAQPage", "@id": SITE_URL + RESULTS_PATH + "#faq",
+         "mainEntity": [{"@type": "Question", "name": q,
+                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in RESULTS_FAQ]},
+        breadcrumb([("Home", "/"), ("Results", RESULTS_PATH)]),
+    ]
+    write(RESULTS_PATH + "index.html", page(title, description, RESULTS_PATH, body, ld=ld))
+    return RESULTS_PATH

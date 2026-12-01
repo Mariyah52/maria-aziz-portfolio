@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from generate import page, write, related
+from generate import page, write, related, SITE_URL, ORG_ID, PERSON_ID, WEBSITE_ID
 
 import json as _json, re as _re
 _pd = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "projects-data.js"), encoding="utf-8").read()
@@ -357,6 +357,12 @@ write("/about/index.html", page(
         ("/services/", "What IMADI Tech builds"),
         ("/whatsapp-chatbot-developer-pakistan/", "WhatsApp chatbot developer in Pakistan"),
         ("/contact/", "Book a free 10-minute demo")),
+    ld=[
+        {"@type": "AboutPage", "@id": SITE_URL + "/about/#about",
+         "name": "About Maria Aziz and IMADI Tech",
+         "mainEntity": {"@id": PERSON_ID}, "about": {"@id": ORG_ID},
+         "isPartOf": {"@id": WEBSITE_ID}},
+    ],
 ))
 
 # ----------------------------------------------------------------- WORK ----
@@ -432,11 +438,30 @@ work_body = work_body.replace("__WORK_GROUPS__", "".join(
             <div class="grid two">{"".join(work_card(s, g.get("compact", False)) for s in g["slugs"])}</div>
         </section>
 ''' for g in WORK_GROUPS))
+
+# The work page lists every case study that search engines are allowed to index;
+# the three practice projects carry noindex, so they stay out of the list too.
+_OFF_INDEX = {"ml-pipeline", "nlp-sentiment-analysis", "smart-meal-planner"}
+WORK_LIST_ITEMS = [
+    {"@type": "ListItem", "position": _i + 1, "name": _pr["name"].split(":")[0],
+     "url": SITE_URL + "/case-study/" + _pr["slug"] + "/"}
+    for _i, _pr in enumerate([_x for _x in PROJECTS.values() if _x["slug"] not in _OFF_INDEX])
+]
+
 write("/work/index.html", page(
     "Client Work & Case Studies | IMADI Tech",
     "Selected AI, automation, chatbot, SaaS, machine learning and social-impact technology projects by Maria Aziz.",
     "/work/",
     work_body,
+    ld=[
+        {"@type": "CollectionPage", "@id": SITE_URL + "/work/#collection",
+         "name": "Client work and case studies by IMADI Tech",
+         "about": {"@id": ORG_ID}, "isPartOf": {"@id": WEBSITE_ID},
+         "mainEntity": {"@id": SITE_URL + "/work/#list"}},
+        {"@type": "ItemList", "@id": SITE_URL + "/work/#list",
+         "name": "IMADI Tech case studies",
+         "itemListElement": WORK_LIST_ITEMS},
+    ],
 ))
 
 # ---------------------------------------------------------------- CONTACT -
@@ -567,6 +592,11 @@ write("/contact/index.html", page(
         ("/faq/", "Questions people ask before they get in touch"),
         ("/work/", "Case studies from real clients"),
         ("/what-is-whatsapp-automation/", "What WhatsApp automation actually means")),
+    ld=[
+        {"@type": "ContactPage", "@id": SITE_URL + "/contact/#contact",
+         "name": "Contact IMADI Tech", "about": {"@id": ORG_ID},
+         "isPartOf": {"@id": WEBSITE_ID}},
+    ],
 ))
 
 # ------------------------------------------------------------ CASE STUDY --
