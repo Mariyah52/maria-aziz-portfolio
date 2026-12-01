@@ -30,13 +30,17 @@ SITE_GRAPH = [
         "@type": "Organization",
         "@id": ORG_ID,
         "name": "IMADI Tech",
+        "legalName": "IMADI Tech",
         "alternateName": ["IMADI Tech by Maria Aziz", "imadi.tech"],
-        # Say what this company is, not what it is not. Naming the other
-        # business on all 37 pages taught Google to associate the two names;
-        # the founder, address, phone and website below separate the entities
-        # far more reliably than a denial ever did.
-        "disambiguatingDescription": ("The AI automation company founded and run by Maria Aziz in Karachi, at "
-                                      "www.imadi.tech. Any other business with a similar name is unrelated to it."),
+        # An unnamed denial ("any other business with a similar name") is not
+        # something a search or answer engine can act on, and Google's AI
+        # Overview duly merged all three names anyway. Naming the two entities
+        # here is precise and machine-readable; the visible pages carry the
+        # same statement once, on /about/ and /faq/, rather than on every page.
+        "disambiguatingDescription": ("IMADI Tech is the automation studio founded and run by Maria Aziz in Karachi, "
+                                      "at www.imadi.tech. It is a separate company from Imadi Technologies and from "
+                                      "Imadi Innovations, has no shared ownership or staff with either, and is not "
+                                      "responsible for their products or websites."),
         "url": SITE_URL + "/",
         "logo": SITE_URL + "/assets/favicon-imadi.png",
         "email": "maria@imadi.tech",
@@ -53,6 +57,7 @@ SITE_GRAPH = [
         "sameAs": ["https://www.facebook.com/profile.php?id=61595887345917",
                    "https://www.instagram.com/imadi.tech/",
                    "https://www.linkedin.com/company/145306089/",
+                   "https://clutch.co/profile/imadi-tech",
                    "https://www.google.com/maps/place/?q=place_id:ChIJXyJV-OHj9QYRI-mL8w4e1kk"],
     },
     {

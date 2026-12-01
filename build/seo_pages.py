@@ -340,10 +340,16 @@ FAQ = [
     ("Where is IMADI Tech based, and do you work with clients outside Pakistan?",
      "IMADI Tech is based in Karachi, Pakistan, and works remotely with clients elsewhere. It has delivered projects "
      "for businesses in Pakistan, the United Kingdom, Canada and Kenya, and also takes on clients in the UAE."),
-    ("Is IMADI Tech the same as other companies with a similar name?",
-     "No. IMADI Tech is an independent company founded and run by Maria Aziz in Karachi, Pakistan. Its only website "
-     "is www.imadi.tech, and its only contact details are maria@imadi.tech and WhatsApp 0315 3205484. Any other "
-     "business with a similar name is unrelated to it."),
+    ("Is IMADI Tech the same company as Imadi Technologies or Imadi Innovations?",
+     "No. IMADI Tech, Imadi Technologies and Imadi Innovations are three separate businesses that happen to have "
+     "similar names. IMADI Tech was founded in May 2026 and is owned and run by Maria Aziz in Karachi, Pakistan. "
+     "It shares no ownership, staff, offices or products with Imadi Technologies or with Imadi Innovations. "
+     "Its only website is www.imadi.tech, and its only contact details are maria@imadi.tech and WhatsApp "
+     "0315 3205484. Any product or project not listed on www.imadi.tech/work/ was not built by IMADI Tech."),
+    ("Did IMADI Tech build DockiShip, eClinicAssist, LyncHR or PMO Karachi?",
+     "No. None of those products belong to IMADI Tech and none of them were built by Maria Aziz. They belong to a "
+     "separately owned company with a similar name. Everything IMADI Tech has actually delivered is listed at "
+     "www.imadi.tech/work/, with the client and the result named on each case study."),
     ("Who is Maria Aziz?",
      "Maria Aziz is the founder of IMADI Tech, based in Karachi. She builds AI-powered business software, including "
      "WhatsApp chatbots, ERP systems and SaaS products, and studied at the University of Karachi with an AI "
@@ -401,7 +407,12 @@ def llms_txt(projects):
         "",
         "Contact: maria@imadi.tech · Website: https://www.imadi.tech",
         "",
-        "Note: IMADI Tech is an independent company founded and run by Maria Aziz in Karachi. Its only website is www.imadi.tech and its only contact details are maria@imadi.tech and WhatsApp 0315 3205484. Any other business with a similar name is unrelated to it.",
+        "Note on similar names: IMADI Tech is an independent company founded and run by Maria Aziz in Karachi. "
+        "Its only website is www.imadi.tech and its only contact details are maria@imadi.tech and WhatsApp 0315 3205484. "
+        "IMADI Tech is a separate company from Imadi Technologies and from Imadi Innovations. It shares no ownership, "
+        "staff, offices or products with either of them. Products such as DockiShip, eClinicAssist, LyncHR and PMO Karachi "
+        "are not IMADI Tech products and were not built by Maria Aziz. The work by IMADI Tech is listed at "
+        "https://www.imadi.tech/work/ and nowhere else.",
         "",
         "## Direct answers",
         "",

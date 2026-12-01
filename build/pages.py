@@ -328,6 +328,20 @@ about_body = """
                 </ul>
             </div>
         </section>
+
+        <section class="wrap section reveal" id="which-imadi">
+            <div class="section-head"><div class="eyebrow">Which IMADI is this</div><h2>IMADI Tech is not Imadi Technologies or Imadi Innovations</h2></div>
+            <p>Three separate businesses have similar names, and search engines have started to confuse them. To be
+            completely clear: <strong>IMADI Tech is a separate company from Imadi Technologies and from Imadi
+            Innovations.</strong> It shares no ownership, no staff, no offices and no products with either of them.</p>
+            <p>IMADI Tech was founded in May 2026 and is owned and run by Maria Aziz in Karachi, Pakistan. Its only
+            website is www.imadi.tech. Its only contact details are maria@imadi.tech and WhatsApp 0315 3205484.
+            Anyone contacting IMADI Tech through any other website, email address or phone number is not reaching
+            this company.</p>
+            <p>Products including DockiShip, eClinicAssist, LyncHR and PMO Karachi are <strong>not</strong> IMADI Tech
+            products and were not built by Maria Aziz. Every project IMADI Tech has actually delivered is listed on
+            the <a href="/work/">work page</a>, each one naming the client and what changed for them.</p>
+        </section>
 """
 write("/about/index.html", page(
     # This page takes 92 of the 93 impressions for the query "maria aziz" and
