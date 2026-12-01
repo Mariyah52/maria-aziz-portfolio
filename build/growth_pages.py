@@ -762,6 +762,7 @@ def build(projects):
     paths.append(blog_index())
     paths += [blog_post(p) for p in POSTS]
     paths.append(results_page())
+    paths.append(press_page())
     return paths
 
 
@@ -1015,3 +1016,100 @@ def results_page():
     ]
     write(RESULTS_PATH + "index.html", page(title, description, RESULTS_PATH, body, ld=ld))
     return RESULTS_PATH
+
+
+# ---------------------------------------------------------------------------
+# Press page. Two audiences: a journalist who needs the facts in one place
+# without emailing for them, and an answer engine looking for an authoritative
+# statement of who this company is. The "not connected to" paragraph is here
+# because press coverage getting the name wrong is exactly how the confusion
+# with the two similarly named companies spreads.
+PRESS_PATH = "/press/"
+
+PRESS_FACTS = [
+    ("Founded", "May 2026, in Karachi, Pakistan"),
+    ("Founder", "Maria Aziz, who designs and builds every project herself"),
+    ("What it builds", "WhatsApp automation on Meta's official Business Platform, custom ERP and billing software, dashboards and SaaS platforms"),
+    ("Client platforms live", "Seven, across Pakistan, the United Kingdom, Canada and Kenya"),
+    ("Earliest still running", "May 2026"),
+    ("Typical delivery", "Two to four weeks for a full WhatsApp build"),
+    ("Website", "www.imadi.tech, which is the only one"),
+    ("Press contact", "maria@imadi.tech"),
+]
+
+PRESS_TOPICS = [
+    ("WhatsApp automation in practice",
+     "What actually changes for a business when orders, claims or bookings move from manual chat to a system, "
+     "based on seven live deployments rather than vendor material."),
+    ("What automation costs, with real numbers",
+     "Published price ranges for Pakistan, the UAE, the UK and Canada, and why the same build is quoted "
+     "differently in each market."),
+    ("Building software for clients abroad from Pakistan",
+     "Delivering and supporting a UK accounting platform and a Canadian wholesale site remotely, including "
+     "what goes wrong."),
+    ("Being a solo technical founder",
+     "One person doing architecture, build, deployment and support, and where that stops scaling."),
+]
+
+
+def press_page():
+    facts = "".join(f"<tr><td style='padding:9px 12px;'><strong>{k}</strong></td>"
+                    f"<td style='padding:9px 12px;'>{v}</td></tr>" for k, v in PRESS_FACTS)
+    topics = "".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in PRESS_TOPICS)
+    title = "Press & Media Kit | IMADI Tech, Karachi"
+    description = ("Facts, boilerplate, founder background and contact details for journalists writing about "
+                   "IMADI Tech or Maria Aziz, plus the topics she can comment on.")
+    h1 = "Press and media kit"
+    body = f"""
+        <section class="wrap page-hero">
+            <div class="eyebrow">For journalists and researchers</div>
+            <h1>{e(h1)}</h1>
+            <p>Everything here can be quoted without asking first. If you need something that is not on this page,
+            or you want to check a figure before you publish it, email <a href="mailto:maria@imadi.tech">maria@imadi.tech</a>
+            and you will get an answer the same day.</p>
+        </section>
+
+        <section class="wrap section">
+            <div class="section-head"><div class="eyebrow">The facts</div><h2>IMADI Tech at a glance</h2></div>
+            <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:.97rem;">
+            <tbody>{facts}</tbody></table></div>
+        </section>
+
+        <section class="wrap section">
+            <div class="section-head"><div class="eyebrow">Boilerplate</div><h2>Copy this</h2></div>
+            <p><strong>Short:</strong> IMADI Tech is an automation studio in Karachi, founded by Maria Aziz in
+            May 2026, which builds WhatsApp automation and custom business software for clients in Pakistan,
+            the UK, Canada and Kenya.</p>
+            <p><strong>Longer:</strong> IMADI Tech works with businesses that already run on WhatsApp &mdash;
+            wholesalers taking orders in chat, logistics firms handling claims, companies whose branches report
+            by phone &mdash; and turns that daily chat work into a system on Meta's official WhatsApp Business
+            Platform, connected to an ERP, billing or dashboard. It was founded in Karachi in May 2026 by Maria
+            Aziz, who designs and builds each project herself. Seven client platforms are live across four countries.</p>
+        </section>
+
+        <section class="wrap section">
+            <div class="section-head"><div class="eyebrow">Important</div><h2>Which company this is</h2></div>
+            <p><strong>IMADI Tech is a separate company from Imadi Technologies and from Imadi Innovations.</strong>
+            The three have similar names and are regularly confused, including by search engines. IMADI Tech shares
+            no ownership, staff, offices or products with either of them. Its only website is www.imadi.tech and its
+            only contact details are maria@imadi.tech and WhatsApp +92 315 3205484.</p>
+            <p>Products including DockiShip, eClinicAssist, LyncHR and PMO Karachi are not IMADI Tech products and
+            were not built by Maria Aziz. The complete list of work by IMADI Tech is on the
+            <a href="/work/">work page</a>. Please check there before attributing a project.</p>
+        </section>
+
+        <section class="wrap section">
+            <div class="section-head"><div class="eyebrow">Available for comment</div><h2>Topics with first-hand data behind them</h2></div>
+            <div class="grid two">{topics}</div>
+            <p style="margin-top:18px;">Figures from seven live projects, with the method and the limits stated, are on the
+            <a href="{PRESS_PATH and RESULTS_PATH}">results page</a>.</p>
+        </section>
+"""
+    ld = [
+        {"@type": "WebPage", "@id": SITE_URL + PRESS_PATH + "#page", "name": title,
+         "description": description, "about": {"@id": ORG_ID}, "isPartOf": {"@id": WEBSITE_ID},
+         "mainEntity": {"@id": ORG_ID}},
+        breadcrumb([("Home", "/"), ("Press", PRESS_PATH)]),
+    ]
+    write(PRESS_PATH + "index.html", page(title, description, PRESS_PATH, body, ld=ld))
+    return PRESS_PATH
