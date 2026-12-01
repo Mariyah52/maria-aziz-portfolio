@@ -974,7 +974,7 @@ def us_page(projects_by_slug):
     # ERP, billing and custom software. Geography is handled by the market pages,
     # which it links to below, so no two pages chase the same query.
     title = "Custom ERP & Business Software Development | IMADI Tech"
-    description = ("Custom ERP, billing and business software built around your own workflow, including "
+    description = ("Custom ERP, billing and business software built around your own workflow: "
                    "13 live modules with UK VAT and 358 automated tests for a logistics client.")
     h1 = "Custom ERP and business software, built around how you work"
     body = f"""
@@ -1049,6 +1049,8 @@ def build(projects):
     paths += [blog_post(p) for p in POSTS]
     paths.append(results_page())
     paths.append(press_page())
+    from playbook import playbook_page
+    paths.append(playbook_page())
     return paths
 
 

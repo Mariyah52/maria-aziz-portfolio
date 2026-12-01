@@ -531,3 +531,15 @@ a.card:hover, .exp-card:hover { box-shadow: var(--shadow); border-color: var(--a
 .demo-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:11px 14px;border-top:1px solid var(--line);background:var(--surface-2);font-size:.8rem;color:var(--muted)}
 .demo-reset{font:inherit;font-size:.8rem;background:none;border:0;color:var(--accent);cursor:pointer;text-decoration:underline;padding:0}
 .demo-note{margin:14px 0 0;font-size:.82rem;color:var(--muted)}
+
+/* ------------------------------------------------- Sell by Chat playbook --- */
+.pb-contents{margin:10px 0 0;padding-left:22px;columns:2;column-gap:28px}
+@media (max-width:720px){.pb-contents{columns:1}}
+.pb-contents li{margin:0 0 7px;font-size:.9rem;break-inside:avoid}
+.pb-points{display:flex;flex-direction:column;gap:22px}
+.pb-point{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+@media (max-width:620px){.pb-point{grid-template-columns:minmax(0,1fr);gap:8px}}
+.pb-num{font-family:var(--display);font-size:1.5rem;font-weight:700;line-height:1;min-width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:var(--accent-soft);color:var(--accent)}
+.pb-point h3{margin:0 0 8px;font-size:1.08rem;line-height:1.35;color:var(--ink)}
+.pb-point p{margin:0 0 10px}
+.pb-action{margin-bottom:0 !important;padding:10px 13px;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 8px 8px 0;font-size:.89rem}
