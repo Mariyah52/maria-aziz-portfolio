@@ -517,10 +517,13 @@ def build():
     # never reach the sitemap: a sitemap entry for a noindex page is a
     # contradiction Search Console reports as an error.
     paths = [q for q in (case_study(p) for p in projects) if q]
+    from demo_widget import demo_block, DEMO_SCRIPT
     write("/whatsapp-automation/index.html", page(
         "WhatsApp Chatbot & Lead Automation in Karachi | IMADI Tech",
         "AI WhatsApp automation for furniture, kitchen, interior and supply businesses: instant replies, PDF quotations, auto follow-ups and one lead dashboard.",
-        "/whatsapp-automation/", SERVICE_BODY + growth_pages.industry_links() + aeo_pages.service_faq_section(),
+        "/whatsapp-automation/",
+        SERVICE_BODY + demo_block() + growth_pages.industry_links() + aeo_pages.service_faq_section(),
+        extra_scripts=DEMO_SCRIPT,
         ld=SERVICE_LD + [aeo_pages.SERVICE_FAQ_LD]))
     write("/faq/index.html", page(
         "WhatsApp Automation FAQ \u2014 Cost, Timeline & How It Works",

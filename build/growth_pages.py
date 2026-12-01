@@ -574,6 +574,285 @@ POSTS = [
             </div>
 ''',
     },
+    {
+        "slug": "how-long-whatsapp-automation-takes",
+        "title": "How long a WhatsApp automation project takes",
+        "description": "Most WhatsApp automation projects go live in two to four weeks. What sits inside those weeks, what makes a build slower, and what you can do to speed it up.",
+        "date": "2026-12-01",
+        "faq": [
+            ("How long does a WhatsApp chatbot take to build?",
+             "Most go live in two to four weeks. A simple bot that answers questions and captures leads takes one to two weeks. One that sends quotations, follows up and feeds a dashboard takes two to four. A bot with an ERP or billing system behind it takes six to ten weeks."),
+            ("What takes the longest?",
+             "Waiting, usually. Meta's business verification is outside anyone's control and is the single most common delay. After that it is getting a current price list and a decision on who answers when the bot hands a conversation over."),
+            ("Can it be done faster than a week?",
+             "A working demo on a test number, yes, often in a day or two. A live bot on your own verified number, no, because Meta's verification step does not move faster for anyone."),
+            ("Does the clock start when I pay?",
+             "It starts when the price list and the answers to the common questions are in hand. That is the one input nobody else can supply, and the build cannot be finished without it."),
+        ],
+        "body": f"""
+            <p class="post-lead"><strong>Short answer:</strong> most WhatsApp automation projects go live in two to four weeks. A simple bot takes one to two. A bot with an ERP or billing system behind it takes six to ten. The part that most often adds time is not the code &mdash; it is Meta's business verification and getting hold of a current price list.</p>
+
+            <h2>The three sizes, and what each one takes</h2>
+            <p>These are the timelines IMADI Tech works to, and they match the three tiers on the <a href="/whatsapp-automation/">WhatsApp automation</a> page.</p>
+            <ul>
+                <li><strong>One to two weeks.</strong> Instant replies, a product and price menu, lead capture and a simple dashboard, on Meta's official WhatsApp Business Platform. The bot answers; your team closes.</li>
+                <li><strong>Two to four weeks.</strong> Guided conversations, quotations or invoices generated from your price list, automatic follow-ups for enquiries that go quiet, and a dashboard your team actually works from. This is where most businesses land.</li>
+                <li><strong>Six to ten weeks.</strong> The bot plus the system behind it &mdash; ERP, billing, stock or reporting. The chat is the front door; the work is the platform.</li>
+            </ul>
+
+            <h2>What happens inside a two-to-four-week build</h2>
+            <p>Roughly, and in this order:</p>
+            <ul>
+                <li><strong>Days 1&ndash;2 &mdash; your actual workflow.</strong> A call about how enquiries arrive now, who answers them, what they ask, and where orders get written down. No templates. This is also when the questions customers ask every day get collected, because those become the bot's answers.</li>
+                <li><strong>Days 2&ndash;4 &mdash; Meta setup starts.</strong> Your number is connected to the official WhatsApp Business Platform and business verification is submitted. This runs in the background for the rest of the build, which is why it is started first.</li>
+                <li><strong>Week 1&ndash;2 &mdash; the conversation and the dashboard.</strong> The flows get written and built: greeting, qualifying questions, catalogue or price menu, quotation, hand-off to a human. The dashboard goes up alongside, because a bot without somewhere for the leads to land is half a system.</li>
+                <li><strong>Week 2&ndash;3 &mdash; you break it.</strong> You and your team message the bot like awkward customers. Typos, wrong language, nonsense questions, asking for something you do not sell. Everything that falls over gets fixed. This step is not optional and it is where most of the quality comes from.</li>
+                <li><strong>Week 3&ndash;4 &mdash; live, then watched.</strong> The bot goes live on your number and gets watched closely for the first week, because real customers always do something nobody predicted.</li>
+            </ul>
+
+            <h2>The four things that actually slow a project down</h2>
+            <p>In order of how often they are the cause:</p>
+            <ol>
+                <li><strong>Meta's business verification.</strong> Meta checks your business details against documents. It can clear in a day or take over a week, and nobody &mdash; no agency, no developer &mdash; can make it go faster. Starting it on day one instead of at the end is the only real lever.</li>
+                <li><strong>No current price list.</strong> A bot that quotes prices needs prices. If the live list lives in someone's head, or in three different spreadsheets that disagree, the build waits. This is the most common hold-up after Meta.</li>
+                <li><strong>No decision on hand-off.</strong> When the bot cannot answer, who picks it up, on which phone, within how long? Without an answer, the flow has nowhere to end.</li>
+                <li><strong>Scope that grows mid-build.</strong> "Can it also do stock?" is a reasonable question and a different project. Adding it halfway through pushes a three-week build out by weeks, and it is better handled as a second phase. Three IMADI Tech clients have done exactly that &mdash; the <a href="/whatsapp-automation-results/">results page</a> lists them.</li>
+            </ol>
+
+            <h2>What the real timelines looked like</h2>
+            <p>From projects IMADI Tech built and still supports:</p>
+            <ul>
+                <li>The <strong>UK logistics ERP platform</strong> was the long kind: 13 modules and 60 database tables, checked by 358 end-to-end tests against a real PostgreSQL database. That is a six-to-ten-week shape, not a two-week one.</li>
+                <li>The same client came back <strong>three months later</strong> for a WhatsApp automation platform, once the ERP had been running long enough to show what was still manual.</li>
+                <li><strong>SHAH Enterprise Suite</strong> was built on the foundation laid for ALICO and adapted for a second business, which is faster than starting again &mdash; the second build of a similar system always is.</li>
+            </ul>
+            <p>Full figures, including what was never measured, are on the <a href="/whatsapp-automation-results/">results page</a>.</p>
+
+            <h2>How to make your own project faster</h2>
+            <p>Three things, all on your side, all worth more than any shortcut on the build side:</p>
+            <ul>
+                <li><strong>Have the price list ready before day one.</strong> One file, current, with the prices you would actually quote today.</li>
+                <li><strong>Write down the ten questions customers ask most.</strong> Not the ones you wish they asked. The real ten.</li>
+                <li><strong>Name one person who decides.</strong> Builds slow down most when three people have to agree on wording.</li>
+            </ul>
+
+            <h2>Common questions</h2>
+            <h3>Can I see something working before I commit?</h3>
+            <p>Yes. A demo on a test number can usually be shown in a day or two, because it skips Meta verification. It will not be your live number, but it will be your actual flow.</p>
+            <h3>What if I need it before a specific date?</h3>
+            <p>Say so at the start. A smaller first version that is live on time beats a complete one that misses the date, and the rest can follow as a second phase.</p>
+            <h3>Is it faster if I already use the WhatsApp Business app?</h3>
+            <p>Slightly, because your number is already in business use. The <a href="/blog/whatsapp-business-app-vs-chatbot/">difference between the app and a chatbot</a> is worth reading first if you are not sure which you need.</p>
+
+            <div class="card" style="margin-top:28px;">
+                <h3 style="margin-top:0;">Find out what yours would take</h3>
+                <p>A ten-minute call is usually enough to say which of the three shapes your business needs and what the realistic date is. <a href="{WA_MARIA}" target="_blank" rel="noopener">Message IMADI Tech on WhatsApp</a>, or see <a href="/whatsapp-automation/#pricing">what each tier costs</a>.</p>
+            </div>
+""",
+    },
+
+    {
+        "slug": "automate-order-taking-whatsapp",
+        "title": "How to take orders on WhatsApp automatically",
+        "description": "A practical walkthrough of automated order taking on WhatsApp: the flow customers see, what you need before you start, and the four places it usually breaks.",
+        "date": "2026-12-01",
+        "faq": [
+            ("Can WhatsApp take orders automatically?",
+             "Yes, on Meta's official WhatsApp Business Platform. The customer picks items in chat, the system confirms stock and price, generates the order, and puts it in a dashboard your team works from. A human still approves anything unusual."),
+            ("Do I need a website to take orders on WhatsApp?",
+             "No. The catalogue, the prices and the order confirmation can all live in the chat. A website helps if customers want to browse before they message, but it is not required for the ordering itself."),
+            ("What do I need before starting?",
+             "A current price list, a decision on who confirms orders, and a WhatsApp number that is not someone's personal phone. Those three are the difference between a two-week build and a stalled one."),
+            ("Will customers trust an automated order?",
+             "They trust a confirmation they can read back. Orders that repeat the items, the quantities, the total and a reference number get queried far less than a plain acknowledgement."),
+        ],
+        "body": f"""
+            <p class="post-lead"><strong>Short answer:</strong> yes, orders can be taken in WhatsApp without anyone typing them out. The customer picks what they want in chat, the system checks the price list, confirms the order back to them with a reference, and drops it into a dashboard your team works from. What makes it work is not the bot &mdash; it is having one current price list and one person who confirms.</p>
+
+            <h2>What "automatic" actually means here</h2>
+            <p>It does not mean nobody looks at your orders. It means nobody re-types them. The repetitive part &mdash; reading a chat, working out what was meant, writing it into a book or a spreadsheet, calculating a total, sending it back &mdash; is the part that goes away. Judgement stays with your team.</p>
+            <p>That distinction matters, because the businesses that get the most out of this are the ones with high order volume and low order complexity. Fifty repeat orders a day from a fixed catalogue: ideal. Three bespoke projects a month, each needing a site visit: a <a href="/blog/whatsapp-chatbot-cost-pakistan/">quotation flow</a> fits better than an ordering one.</p>
+
+            <h2>The flow the customer sees</h2>
+            <p>Six steps, and the good ones are boring:</p>
+            <ol>
+                <li><strong>They message you.</strong> From an ad, your website, a card, or because they ordered last month. If it came from a click-to-WhatsApp ad, the system already knows which ad.</li>
+                <li><strong>They get an answer immediately.</strong> Not "we will get back to you" &mdash; an actual menu: browse by category, repeat last order, ask a question, talk to a person.</li>
+                <li><strong>They pick items.</strong> By category, by brand, by pack size, however your catalogue is organised. Prices come from your list, so they are right.</li>
+                <li><strong>The system confirms.</strong> Items, quantities, total, delivery detail, and a reference number. Written so they can read it back and spot a mistake.</li>
+                <li><strong>It lands in your dashboard.</strong> One screen, newest first, with the customer, the items, the total and the chat behind it. Your team confirms, edits or rejects.</li>
+                <li><strong>They get told what happens next.</strong> Confirmed, out for delivery, ready to collect. This step is the one most often skipped, and it is the one that stops the "where is my order?" messages.</li>
+            </ol>
+
+            <h2>What you need before anyone builds anything</h2>
+            <p>Three things, and a build does not finish without them:</p>
+            <ul>
+                <li><strong>One current price list.</strong> A single file, with today's prices. Not three spreadsheets that disagree. If the real prices live in someone's head, that is the first thing to fix, and it is worth doing whether or not you automate anything.</li>
+                <li><strong>A named person who confirms orders.</strong> Automated order taking still needs a human gate for the odd ones: an unusual quantity, a new customer asking for credit, an item that is out of stock. Who, on which phone, within how long.</li>
+                <li><strong>A business number, not a personal one.</strong> Ideally a number that is not already someone's personal WhatsApp, because moving a number onto Meta's official platform changes how it behaves.</li>
+            </ul>
+
+            <h2>Where it breaks, and what to do about it</h2>
+            <ul>
+                <li><strong>Prices drift.</strong> The catalogue in the bot and the real price list separate over a few weeks, and a customer gets quoted last month's price. The fix is structural: the bot reads one source, and changing a price means changing it once.</li>
+                <li><strong>Stock that is not real.</strong> Confirming an order for something you do not have is worse than a slow reply. If stock is not tracked anywhere yet, it is more honest for the flow to say "we will confirm availability" than to promise.</li>
+                <li><strong>Nobody watches the dashboard.</strong> Orders arrive correctly and sit there. This is a habit problem, not a software problem, and it is the most common reason automation quietly stops being used. A daily check at a fixed time fixes it.</li>
+                <li><strong>The hand-off goes nowhere.</strong> A customer types something the flow did not expect, asks for a person, and waits. Every flow needs an exit to a human that someone actually monitors.</li>
+            </ul>
+
+            <h2>What this has looked like in practice</h2>
+            <p>From IMADI Tech projects that are live now:</p>
+            <ul>
+                <li><strong>ReNaz</strong> takes collection requests through WhatsApp. More than 23 pickups have been completed through it, running at one to two new requests a day.</li>
+                <li><strong>FIRMM Traders</strong> in Canada has 79 products published across seven categories &mdash; a catalogue that size is where ordering in chat starts beating a phone call.</li>
+                <li><strong>ALICO Enterprises</strong> is the clearest measure available: daily manual work went from about two hours to about twenty minutes. That is one business, measured by the client, and it is the only before-and-after figure on record.</li>
+            </ul>
+            <p>The full set, including what was never measured, is on the <a href="/whatsapp-automation-results/">results page</a>.</p>
+
+            <h2>Is it worth it for your business?</h2>
+            <p>A rough test: multiply the number of orders you take by hand each day by the minutes each one costs to write up. If that number is more than an hour a day, automating it pays for itself quickly. If it is ten minutes, fix your reply speed first &mdash; <a href="/blog/why-businesses-lose-whatsapp-leads/">slow replies lose more money than manual order entry</a>.</p>
+
+            <div class="card" style="margin-top:28px;">
+                <h3 style="margin-top:0;">See it with your own catalogue</h3>
+                <p>The fastest way to tell whether this fits is to see your own products in the flow. <a href="{WA_MARIA}" target="_blank" rel="noopener">Message IMADI Tech on WhatsApp</a> for a ten-minute demo, or read <a href="/whatsapp-automation/">how the whole system works</a>.</p>
+            </div>
+""",
+    },
+
+    {
+        "slug": "choose-whatsapp-automation-developer-pakistan",
+        "title": "Choosing a WhatsApp developer in Pakistan",
+        "description": "Nine questions to ask before hiring anyone to build a WhatsApp chatbot in Pakistan, starting with the one about Meta's official platform.",
+        "date": "2026-12-01",
+        "faq": [
+            ("What should I ask a WhatsApp chatbot developer before hiring?",
+             "Ask whether they use Meta's official WhatsApp Business Platform, who owns the code and the number afterwards, what monthly support covers, what happens when the bot cannot answer, and to see something they built that is live now."),
+            ("Is an unofficial WhatsApp automation tool a problem?",
+             "It is a risk to your number. Automation built on an unofficial route can get a number restricted or banned by Meta, and the number is usually the business asset you can least afford to lose. Ask the question directly and get the answer in writing."),
+            ("Who should own the code and the WhatsApp number?",
+             "You should. If a developer holds your number on their Meta account, or will not hand over the code, moving away later means starting again. Settle this before work begins, not after."),
+            ("How much should a WhatsApp chatbot cost in Pakistan?",
+             "A simple bot with instant replies and lead capture starts around PKR 55,000. A bot with quotations, follow-ups and a dashboard runs PKR 120,000 to 250,000. A bot with an ERP behind it starts around PKR 400,000. Monthly support starts around PKR 8,000."),
+        ],
+        "body": f"""
+            <p class="post-lead"><strong>Short answer:</strong> the question that matters most is whether the work is built on Meta's official WhatsApp Business Platform. After that: who owns the code and the number when you walk away, what monthly support actually covers, and whether they can show you something live. Price is the easiest thing to compare and the worst thing to decide on.</p>
+
+            <h2>1. "Do you build on Meta's official WhatsApp Business Platform?"</h2>
+            <p>Ask this first, and get the answer in writing. There are unofficial ways to automate WhatsApp, and they work &mdash; until Meta notices. A restricted or banned number is not a small setback: for most businesses the WhatsApp number <em>is</em> the customer list. If the answer is vague, or the demo is running on something that looks like a personal WhatsApp, stop there.</p>
+
+            <h2>2. "Who owns the code when this is finished?"</h2>
+            <p>You should. Some arrangements leave you renting a system you paid to have built, which is fine if it is clear and priced accordingly, and a problem if nobody said so. Ask directly: if we part ways in a year, what do I keep?</p>
+
+            <h2>3. "Whose Meta account is my number on?"</h2>
+            <p>This is separate from the code question and gets missed more often. If your number sits on a developer's Meta Business account, you are not fully in control of it. It should be on an account you own, with the developer given access.</p>
+
+            <h2>4. "Can I see something you built that is live right now?"</h2>
+            <p>Not a screenshot. Not a demo video. A number to message, or a client who will say a sentence about it. Anyone can build a demo; the hard part is a system still in daily use six months later. IMADI Tech publishes the full list of its own live platforms, including the figures that were never measured, on the <a href="/whatsapp-automation-results/">results page</a>.</p>
+
+            <h2>5. "What does monthly support actually include?"</h2>
+            <p>"Support" covers everything from hosting a server to rewriting your flows. Get it itemised. A reasonable monthly fee covers keeping the system online, updating your prices and answers, fixing what breaks, and small changes to the flows. Ask what counts as a change versus new work, because that is where disputes start. In Pakistan, IMADI Tech's monthly support starts at PKR 8,000.</p>
+
+            <h2>6. "What happens when the bot cannot answer?"</h2>
+            <p>Every bot meets a question it was not built for. The answer should be a specific hand-off: this message goes to this person on this phone, and here is the dashboard where it is visible. If the answer is "it will ask them to rephrase", the flow has a dead end in it.</p>
+
+            <h2>7. "Who will actually do the work?"</h2>
+            <p>With an agency, the person selling is often not the person building. That is normal, but you should know who is building and be able to talk to them. If you are hiring a solo developer, you already know &mdash; and the trade-off is honest: one person is more direct and has less cover if they are unwell.</p>
+
+            <h2>8. "How long, and what makes it slower?"</h2>
+            <p>A straight answer here tells you a lot. Most WhatsApp projects go live in two to four weeks, and the usual delays are Meta's business verification and getting a current price list &mdash; not the code. Anyone who promises a live bot on your own verified number in two days is not accounting for Meta. There is more detail in <a href="/blog/how-long-whatsapp-automation-takes/">how long a project takes</a>.</p>
+
+            <h2>9. "What are Meta's charges, and who pays them?"</h2>
+            <p>Meta bills your business directly, per delivered message, at rates that depend on the message category and the customer's country. These are separate from what a developer charges. If a quote does not mention them at all, the person quoting may not have run a bot at volume.</p>
+
+            <h2>Red flags, briefly</h2>
+            <ul>
+                <li><strong>A guaranteed number of leads or sales.</strong> Nobody can promise that. A faster reply improves your odds; it does not manufacture demand.</li>
+                <li><strong>A quote with no questions first.</strong> The price depends on how many flows you need and what the system connects to. A figure given before anyone asked about your workflow is a guess.</li>
+                <li><strong>No written scope.</strong> Two pages is enough. What is included, what is a second phase, what support covers.</li>
+                <li><strong>Pressure to decide today.</strong> Discounts that expire tonight are a sales technique, not a reason.</li>
+            </ul>
+
+            <h2>What a fair price looks like in Pakistan</h2>
+            <p>So you have something to compare against, these are IMADI Tech's published figures:</p>
+            <ul>
+                <li><strong>From PKR 55,000</strong> &mdash; instant replies, a product and price menu, lead capture, a simple dashboard. One to two weeks.</li>
+                <li><strong>PKR 120,000&ndash;250,000</strong> &mdash; guided conversations, quotations from your price list, automatic follow-ups, a dashboard your team works from. Two to four weeks.</li>
+                <li><strong>From PKR 400,000</strong> &mdash; the bot plus the ERP, billing or stock system behind it. Six to ten weeks.</li>
+            </ul>
+            <p>A quote well under these can be legitimate for a smaller scope, and it can also mean an unofficial platform or no support. Ask which.</p>
+
+            <h2>The one thing worth more than all nine questions</h2>
+            <p>Ask them to describe your own workflow back to you before they quote. Someone who has understood how your enquiries arrive, who answers them, and where orders get written down will build something you use. Someone who has not will build something impressive that sits idle &mdash; which is the most common way automation money gets wasted.</p>
+
+            <div class="card" style="margin-top:28px;">
+                <h3 style="margin-top:0;">Put these questions to IMADI Tech</h3>
+                <p>Every one of them has an answer, including the awkward ones about ownership and support. <a href="{WA_MARIA}" target="_blank" rel="noopener">Message on WhatsApp</a>, or see <a href="/whatsapp-chatbot-developer-pakistan/">what IMADI Tech does as a WhatsApp developer in Pakistan</a>.</p>
+            </div>
+""",
+    },
+
+    {
+        "slug": "spreadsheets-to-erp-small-business",
+        "title": "When to move off spreadsheets to an ERP",
+        "description": "The signals a business has outgrown spreadsheets, what a custom ERP actually replaces, what it costs, and when staying on spreadsheets is the right call.",
+        "date": "2026-12-01",
+        "faq": [
+            ("When should a small business move from spreadsheets to an ERP?",
+             "When more than one person needs the same file at once, when you keep re-typing the same figure into different places, when nobody can say what current stock or receivables are without an hour of work, or when a mistake in one sheet has already cost real money."),
+            ("What does an ERP actually replace?",
+             "The re-typing. Instead of an order being written in one place, an invoice in another and stock adjusted in a third, the order is entered once and the invoice, the stock and the reporting follow from it."),
+            ("Is an ERP worth it for a small business?",
+             "It depends on how much time the re-typing costs. If the same figures are being entered more than once a day across several files, it usually pays back. If one person manages everything in one sheet and it works, it usually does not."),
+            ("Should I buy off-the-shelf software or build custom?",
+             "Try off-the-shelf first. It is cheaper and faster, and if it fits, build nothing. Custom makes sense when your process is genuinely unusual or when the packaged option would mean changing how the business works to suit the software."),
+        ],
+        "body": f"""
+            <p class="post-lead"><strong>Short answer:</strong> move when you are entering the same figure in more than one place, or when two people need the same file at the same time. Those two signals cost more than most owners realise. The honest other half: if one person runs everything in one spreadsheet and it works, do not build anything.</p>
+
+            <h2>Spreadsheets are good software</h2>
+            <p>Worth saying first, because this gets written about as though spreadsheets are a failure. They are not. They are flexible, everyone can use them, they cost nothing, and plenty of profitable businesses run on them for years. The problem is never the spreadsheet; it is the point at which a business has quietly started doing a database's job by hand.</p>
+
+            <h2>The five signals</h2>
+            <ol>
+                <li><strong>The same number gets typed more than once.</strong> An order goes into a sheet, then into an invoice, then into a stock file. Three chances to make a mistake and three times the work for one event. This is the clearest signal, and it compounds.</li>
+                <li><strong>Two people need the same file at once.</strong> You start getting "Copy of Copy of Sales.xlsx", or someone's changes get overwritten. Shared cloud sheets delay this, they do not solve it.</li>
+                <li><strong>Nobody can answer a simple question quickly.</strong> What is our stock of this item? What do customers owe us? If the answer takes an hour of cross-referencing, the data exists but the system does not.</li>
+                <li><strong>A mistake has already cost money.</strong> A wrong price quoted, an item sold that was not in stock, an invoice never chased. Once this has happened twice, it is a process problem, not bad luck.</li>
+                <li><strong>The sheet has a keeper.</strong> One person understands the formulas and nobody else dares touch it. That is a risk sitting in one person's head.</li>
+            </ol>
+            <p>One or two of these: fix the spreadsheet. Three or more: the spreadsheet is the bottleneck.</p>
+
+            <h2>What an ERP actually is, without the jargon</h2>
+            <p>Strip the term down and it is one place where a business event is recorded once, and everything that follows from it happens by itself. An order is entered; the invoice, the stock adjustment, the receivable and the report all come from that single entry. That is the whole idea. Everything else &mdash; modules, dashboards, permissions &mdash; is detail.</p>
+            <p>Which is why the real benefit is almost always measured in time, not revenue. On ALICO Business Suite, daily manual work went from about two hours to roughly twenty minutes. That is the shape of the gain: hours back, not sales created. No IMADI Tech client has reported a revenue figure, and the <a href="/whatsapp-automation-results/">results page</a> says so plainly rather than implying one.</p>
+
+            <h2>Try the cheap option first</h2>
+            <p>Before anyone builds anything custom, work through packaged software. It is cheaper, it is faster, and somebody has already fixed the bugs. For standard retail, standard accounting or standard inventory, an off-the-shelf product will usually fit, and the right outcome is to buy it and build nothing.</p>
+            <p>Custom earns its cost in two situations. The first is a process that is genuinely unusual &mdash; a pricing rule, an approval chain or a document flow no packaged product expects. The second is when the packaged option would work only if the business changed how it operates to suit the software, which is a cost that does not appear on the invoice.</p>
+
+            <h2>What a custom build involves</h2>
+            <p>From the UK logistics ERP platform IMADI Tech built: 13 modules and 60 database tables, verified by 358 end-to-end tests against a real PostgreSQL database. That is what a system handling invoicing, VAT and credit notes looks like once it is real, and it is a six-to-ten-week shape of project, not a two-week one.</p>
+            <p>Published starting figures: a system of that kind begins at PKR 400,000 in Pakistan and £5,500 in the UK, and the exact number depends on how many modules you need and what it connects to. Full tiers are on the <a href="/erp-business-software/">ERP and business software</a> page.</p>
+            <p>Two things worth knowing before committing. Data migration from existing spreadsheets takes longer than anyone expects, because the sheets contain inconsistencies that only surface when software tries to read them &mdash; and the cleaning is useful work regardless. And adoption is the real risk: a system nobody uses is worse than the spreadsheet it replaced, which is why starting with the one process that hurts most beats replacing everything at once.</p>
+
+            <h2>A smaller first step</h2>
+            <p>Full ERP is not the only move. In order of cost:</p>
+            <ul>
+                <li><strong>Fix the spreadsheet.</strong> One file as the single source, proper headings, no manual re-typing between tabs. Free, and sometimes enough for another year.</li>
+                <li><strong>Automate the entry point.</strong> If orders or enquiries arrive on WhatsApp, capturing them straight into a dashboard removes the re-typing without replacing anything else. This is where most IMADI Tech clients start, and three of them later commissioned a second phase once they could see what was still manual.</li>
+                <li><strong>Build one module.</strong> Invoicing, or stock, whichever hurts most &mdash; and connect it to the rest later.</li>
+                <li><strong>Build the system.</strong> When the first three are no longer enough.</li>
+            </ul>
+
+            <h2>When to stay on spreadsheets</h2>
+            <p>Plainly: if one person handles orders, invoices and stock, and the sheet works, keep it. If the business is about to change shape &mdash; a new product line, a new country &mdash; wait until that settles, because building around a process you are about to change is wasted money. And if nobody on the team wants this, the project will fail on adoption no matter how good the software is. That last one is worth more weight than it usually gets.</p>
+
+            <div class="card" style="margin-top:28px;">
+                <h3 style="margin-top:0;">Work out whether you have outgrown yours</h3>
+                <p>A short call is usually enough to tell whether this is a spreadsheet problem, a WhatsApp problem or a genuine ERP problem &mdash; and the answer is often the cheapest of the three. <a href="{WA_MARIA}" target="_blank" rel="noopener">Message IMADI Tech on WhatsApp</a>, or see <a href="/erp-business-software/">what a custom ERP build involves</a>.</p>
+            </div>
+""",
+    },
 ]
 
 
@@ -581,7 +860,7 @@ def _other_posts(slug):
     """Every post links to the others, so the three WhatsApp articles read as
     one topic rather than three loose pages."""
     others = [p for p in sorted(POSTS, key=lambda p: p["date"], reverse=True)
-              if p["slug"] != slug]
+              if p["slug"] != slug][:3]
     links = [f'<a href="/blog/{p["slug"]}/">{e(p["title"])}</a>' for p in others]
     links.append('<a href="/what-is-whatsapp-automation/">What WhatsApp automation means</a>')
     return " · ".join(links)
@@ -615,7 +894,14 @@ def blog_post(post):
             </aside>
         </article>
 '''
-    ld = [
+    if post.get("faq"):
+        ld_faq = [{"@type": "FAQPage", "@id": SITE_URL + path + "#faq",
+                   "mainEntity": [{"@type": "Question", "name": q,
+                                   "acceptedAnswer": {"@type": "Answer", "text": a}}
+                                  for q, a in post["faq"]]}]
+    else:
+        ld_faq = []
+    ld = ld_faq + [
         {"@type": "BlogPosting", "@id": SITE_URL + path + "#post", "headline": post["title"], "description": post["description"],
          "datePublished": post["date"], "dateModified": post["date"], "url": SITE_URL + path, "inLanguage": "en",
          "author": {"@id": PERSON_ID}, "publisher": {"@id": ORG_ID}, "isPartOf": {"@id": WEBSITE_ID},

@@ -168,11 +168,20 @@ home_body += """
         </section>
 """
 
+from demo_widget import demo_block, DEMO_SCRIPT
+
+home_body += demo_block(
+    heading="Try it: the chat on one side, your dashboard on the other",
+    intro=("Pick a conversation. The assistant answers the way it does on a real build, and the "
+           "row it creates lands in the dashboard your team would work from. The third option "
+           "is the one worth trying — it shows what happens when the bot should not answer."))
+
 write("/index.html", page(
     "IMADI Tech by Maria Aziz | AI WhatsApp Automation, Karachi",
     "IMADI Tech turns the orders, invoices and claims your team handles by hand on WhatsApp into a tested system, connected to a dashboard or ERP you can see.",
     "/",
     home_body,
+    extra_scripts=DEMO_SCRIPT,
     ld=[{"@type": "WebPage", "@id": "https://www.imadi.tech/#webpage", "url": "https://www.imadi.tech/",
          "name": "IMADI Tech by Maria Aziz", "isPartOf": {"@id": "https://www.imadi.tech/#website"},
          "about": {"@id": "https://www.imadi.tech/#organization"}},
