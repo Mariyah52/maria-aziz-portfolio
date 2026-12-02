@@ -58,6 +58,16 @@ CASE_SHOTS = {
     "renaz": ("/assets/media/renaz-demo.jpg",
               "The ReNaz admin console next to the WhatsApp booking it came from: pickup requests, "
               "collectors, weight collected and amounts paid. Dummy data."),
+    # The client's own company name and logo are anonymised in these two, the
+    # same way their address and bank details already were.
+    "uk-logistics-erp": ("/assets/media/erp-demo-anon.jpg",
+                         "An invoice in the custom ERP: UK VAT applied, emailed from the software, "
+                         "with a credit note raised against it. Dummy data; the client's name, logo, "
+                         "address and bank details are not shown."),
+    "uk-logistics-whatsapp": ("/assets/media/claims-reply-anon.jpg",
+                              "What the customer sees when a claim is approved and when it is "
+                              "rejected, with the tracking ID and claim reference in both. Dummy "
+                              "data, real bot messages; the client's name is not shown."),
 }
 
 
