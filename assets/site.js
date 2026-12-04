@@ -64,6 +64,7 @@
     var enquiryForm = document.getElementById('projectEnquiryForm');
     if (enquiryForm) {
         var status = document.getElementById('enquiryStatus');
+        var waBtn = document.getElementById('enquiryWhatsApp');
         function readEnquiry() {
             var values = new FormData(enquiryForm);
             var get = function (k, d) { return String(values.get(k) || d || '').trim(); };
