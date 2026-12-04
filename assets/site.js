@@ -126,8 +126,9 @@
                     trackPortfolioEvent('project_enquiry_sent', { service: v.service });
                     enquiryForm.reset();
                 })
-                .catch(function () {
-                    say('Sorry, the form could not send right now. Please use "Send on WhatsApp" or email ' + ENQUIRY_EMAIL + '.', false);
+                .catch(function (error) {
+                    var reason = error && error.message ? error.message : 'Network or browser request failed';
+                    say('Form submission failed: ' + reason + '. You can still use WhatsApp or email ' + ENQUIRY_EMAIL + '.', false);
                 })
                 .then(function () { sending = false; if (sendBtn) sendBtn.disabled = false; });
         });
