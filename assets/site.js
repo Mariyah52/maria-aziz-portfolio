@@ -64,6 +64,27 @@
     var enquiryForm = document.getElementById('projectEnquiryForm');
     if (enquiryForm) {
         var status = document.getElementById('enquiryStatus');
+        function readEnquiry() {
+            var values = new FormData(enquiryForm);
+            var get = function (k, d) { return String(values.get(k) || d || '').trim(); };
+            return {
+                name: get('name'), email: get('email'), service: get('service'),
+                budget: get('budget', 'Not specified'), message: get('message'), honey: get('_honey')
+            };
+        }
+        function enquiryText(v) {
+            return [
+                'Name: ' + v.name,
+                'Email: ' + v.email,
+                'Service: ' + v.service,
+                'Budget: ' + v.budget,
+                '',
+                'Project details:', v.message,
+                '',
+                'Sent from the imadi.tech project enquiry form.'
+            ].join('\\n');
+        }
+
         // FormSubmit handles the enquiry through a native HTML POST. This avoids
         // cross-origin fetch/CORS failures and lets the browser follow FormSubmit's
         // confirmed-success redirect before we record a lead in GA4.
