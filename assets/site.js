@@ -18,9 +18,16 @@
     // Analytics-ready events: connect a real Google Tag Manager / Google Ads ID before launch.
     window.dataLayer = window.dataLayer || [];
     function trackPortfolioEvent(name, detail) {
-        var event = Object.assign({ event: name, page_path: location.pathname }, detail || {});
-        window.dataLayer.push(event);
-        window.dispatchEvent(new CustomEvent('imadi:conversion-event', { detail: event }));
+        var event = Object.assign({ page_path: location.pathname }, detail || {});
+        // Send each conversion once through the Google tag API. Pushing a second
+        // custom event with the same name can double-count it when GTM also has
+        // a matching Custom Event trigger.
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', name, event);
+        } else {
+            window.dataLayer.push(Object.assign({ event: name }, event));
+        }
+        window.dispatchEvent(new CustomEvent('imadi:conversion-event', { detail: Object.assign({ event: name }, event) }));
     }
     document.querySelectorAll('[data-track]').forEach(function (el) {
         el.addEventListener('click', function () {
@@ -38,10 +45,8 @@
         return '';
     }
     function sendLead(method, where) {
-        var detail = { method: method, link_location: where, page_path: location.pathname };
-        if (typeof gtag === 'function') gtag('event', 'generate_lead', detail);
-        window.dataLayer.push(Object.assign({ event: 'generate_lead' }, detail));
-        window.dispatchEvent(new CustomEvent('imadi:conversion-event', { detail: detail }));
+        var detail = { method: method, link_location: where };
+        trackPortfolioEvent('generate_lead', detail);
     }
     document.addEventListener('click', function (ev) {
         var a = ev.target && ev.target.closest && ev.target.closest('a[href]');
