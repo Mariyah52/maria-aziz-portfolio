@@ -82,7 +82,7 @@
                 'Project details:', v.message,
                 '',
                 'Sent from the imadi.tech project enquiry form.'
-            ].join('\\n');
+            ].join('\n');
         }
 
         // FormSubmit handles the enquiry through a native HTML POST. This avoids
