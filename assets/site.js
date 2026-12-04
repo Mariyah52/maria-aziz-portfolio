@@ -64,74 +64,25 @@
     var enquiryForm = document.getElementById('projectEnquiryForm');
     if (enquiryForm) {
         var status = document.getElementById('enquiryStatus');
-        var sendBtn = document.getElementById('enquirySend');
-        var waBtn = document.getElementById('enquiryWhatsApp');
-        var sending = false;
-
-        function readEnquiry() {
-            var values = new FormData(enquiryForm);
-            var get = function (k, d) { return String(values.get(k) || d || '').trim(); };
-            return {
-                name: get('name'), email: get('email'), service: get('service'),
-                budget: get('budget', 'Not specified'), message: get('message'), honey: get('_honey')
-            };
-        }
-        function enquiryText(v) {
-            return [
-                'Name: ' + v.name,
-                'Email: ' + v.email,
-                'Service: ' + v.service,
-                'Budget: ' + v.budget,
-                '',
-                'Project details:', v.message,
-                '',
-                'Sent from the imadi.tech project enquiry form.'
-            ].join('\n');
-        }
+        // FormSubmit handles the enquiry through a native HTML POST. This avoids
+        // cross-origin fetch/CORS failures and lets the browser follow FormSubmit's
+        // confirmed-success redirect before we record a lead in GA4.
         function say(text, ok) {
             if (!status) return;
             status.textContent = text;
             status.style.color = ok === false ? 'var(--red, #c0392b)' : '';
         }
 
-        enquiryForm.addEventListener('submit', function (event) {
-            // Keep a real HTML POST fallback if the browser cannot run fetch.
-            if (typeof window.fetch !== 'function') return;
-            event.preventDefault();
-            if (sending || !enquiryForm.reportValidity()) return;
-            var v = readEnquiry();
-            if (v.honey) return; // filled only by spam bots
-            sending = true;
-            if (sendBtn) sendBtn.disabled = true;
-            say('Sending your enquiry…');
-            fetch('https://formsubmit.co/ajax/' + ENQUIRY_EMAIL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify({
-                    name: v.name,
-                    email: v.email,
-                    service: v.service,
-                    budget: v.budget,
-                    message: v.message,
-                    _subject: 'Project enquiry from ' + v.name + ' — ' + v.service,
-                    _replyto: v.email,
-                    _template: 'table'
-                })
-            })
-                .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
-                .then(function (res) {
-                    if (!res.ok || String(res.d.success) !== 'true') throw new Error(res.d.message || 'not sent');
-                    say('Thank you, ' + v.name + '. Your enquiry has been sent and I will get back to you soon.');
-                    trackPortfolioEvent('generate_lead', { method: 'form', link_location: 'project_enquiry_form', service: v.service });
-                    trackPortfolioEvent('project_enquiry_sent', { service: v.service });
-                    enquiryForm.reset();
-                })
-                .catch(function (error) {
-                    var reason = error && error.message ? error.message : 'Network or browser request failed';
-                    say('Form submission failed: ' + reason + '. You can still use WhatsApp or email ' + ENQUIRY_EMAIL + '.', false);
-                })
-                .then(function () { sending = false; if (sendBtn) sendBtn.disabled = false; });
-        });
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('submitted') === '1') {
+            say('Thank you. Your enquiry has been sent successfully. I will get back to you soon.');
+            trackPortfolioEvent('generate_lead', { method: 'form', link_location: 'project_enquiry_form' });
+            trackPortfolioEvent('project_enquiry_sent', { method: 'form' });
+            // Remove the one-time success marker so refreshing cannot count another lead.
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+            }
+        }
 
         if (waBtn) {
             waBtn.addEventListener('click', function () {
