@@ -120,6 +120,7 @@
                 .then(function (res) {
                     if (!res.ok || String(res.d.success) !== 'true') throw new Error(res.d.message || 'not sent');
                     say('Thank you, ' + v.name + '. Your enquiry has been sent and I will get back to you soon.');
+                    trackPortfolioEvent('generate_lead', { method: 'form', link_location: 'project_enquiry_form', service: v.service });
                     trackPortfolioEvent('project_enquiry_sent', { service: v.service });
                     enquiryForm.reset();
                 })
@@ -133,6 +134,7 @@
             waBtn.addEventListener('click', function () {
                 if (!enquiryForm.reportValidity()) return;
                 var v = readEnquiry();
+                trackPortfolioEvent('generate_lead', { method: 'whatsapp', link_location: 'project_enquiry_form', service: v.service });
                 trackPortfolioEvent('project_enquiry_whatsapp', { service: v.service });
                 window.open('https://wa.me/' + ENQUIRY_WHATSAPP + '?text=' + encodeURIComponent('Hi Maria, I have a project enquiry.\n\n' + enquiryText(v)), '_blank', 'noopener');
             });
