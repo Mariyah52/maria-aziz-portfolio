@@ -95,6 +95,8 @@
         }
 
         enquiryForm.addEventListener('submit', function (event) {
+            // Keep a real HTML POST fallback if the browser cannot run fetch.
+            if (typeof window.fetch !== 'function') return;
             event.preventDefault();
             if (sending || !enquiryForm.reportValidity()) return;
             var v = readEnquiry();
