@@ -56,63 +56,63 @@
         sendLead(method, a.getAttribute('data-track') || a.closest('section') && a.closest('section').id || 'body');
     }, true);
 
-    // Project enquiry form: "Send Enquiry" emails the details to Maria (via FormSubmit,
-    // no server of our own needed); "Send on WhatsApp" opens WhatsApp with the same text.
-    // FormSubmit sends a one-time "Activate" email to ENQUIRY_EMAIL on the first enquiry.
-    var ENQUIRY_EMAIL = 'maria@imadi.tech';
+    // Project enquiry form: send to Marist's own API, not a third-party form relay.
+    var ENQUIRY_API = 'https://marist-ai.onrender.com/api/contact/enquiry';
     var ENQUIRY_WHATSAPP = '923153205484';
     var enquiryForm = document.getElementById('projectEnquiryForm');
     if (enquiryForm) {
         var status = document.getElementById('enquiryStatus');
+        var sendBtn = document.getElementById('enquirySend');
         var waBtn = document.getElementById('enquiryWhatsApp');
         function readEnquiry() {
             var values = new FormData(enquiryForm);
             var get = function (k, d) { return String(values.get(k) || d || '').trim(); };
-            return {
-                name: get('name'), email: get('email'), service: get('service'),
-                budget: get('budget', 'Not specified'), message: get('message'), honey: get('_honey')
-            };
+            return { name: get('name'), email: get('email'), service: get('service'),
+                budget: get('budget', 'Not specified'), message: get('message'), website: get('website') };
         }
         function enquiryText(v) {
-            return [
-                'Name: ' + v.name,
-                'Email: ' + v.email,
-                'Service: ' + v.service,
-                'Budget: ' + v.budget,
-                '',
-                'Project details:', v.message,
-                '',
-                'Sent from the imadi.tech project enquiry form.'
-            ].join('\n');
+            return ['Name: ' + v.name, 'Email: ' + v.email, 'Service: ' + v.service,
+                'Budget: ' + v.budget, '', 'Project details:', v.message,
+                '', 'Sent from the imadi.tech project enquiry form.'].join('\\n');
         }
-
-        // FormSubmit handles the enquiry through a native HTML POST. This avoids
-        // cross-origin fetch/CORS failures and lets the browser follow FormSubmit's
-        // confirmed-success redirect before we record a lead in GA4.
         function say(text, ok) {
             if (!status) return;
             status.textContent = text;
             status.style.color = ok === false ? 'var(--red, #c0392b)' : '';
         }
-
-        var params = new URLSearchParams(window.location.search);
-        if (params.get('submitted') === '1') {
-            say('Thank you. Your enquiry has been sent successfully. I will get back to you soon.');
-            trackPortfolioEvent('generate_lead', { method: 'form', link_location: 'project_enquiry_form' });
-            trackPortfolioEvent('project_enquiry_sent', { method: 'form' });
-            // Remove the one-time success marker so refreshing cannot count another lead.
-            if (window.history && window.history.replaceState) {
-                window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
-            }
-        }
-
+        enquiryForm.addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            if (!enquiryForm.reportValidity()) return;
+            var v = readEnquiry();
+            if (sendBtn) { sendBtn.disabled = true; sendBtn.setAttribute('aria-busy', 'true'); }
+            say('Sending your enquiry securely…');
+            fetch(ENQUIRY_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) })
+                .then(function (response) {
+                    return response.json().catch(function () { return {}; }).then(function (data) {
+                        if (!response.ok || !data.ok) throw new Error(data.detail || 'The enquiry could not be sent.');
+                        return data;
+                    });
+                })
+                .then(function () {
+                    say('Thank you. Your enquiry has been received. I will get back to you soon.');
+                    trackPortfolioEvent('generate_lead', { method: 'form', link_location: 'project_enquiry_form', service: v.service });
+                    trackPortfolioEvent('project_enquiry_sent', { method: 'form', service: v.service });
+                    enquiryForm.reset();
+                })
+                .catch(function () {
+                    say('Sorry, the form could not send right now. Please use WhatsApp or email maria@imadi.tech.', false);
+                })
+                .then(function () {
+                    if (sendBtn) { sendBtn.disabled = false; sendBtn.removeAttribute('aria-busy'); }
+                });
+        });
         if (waBtn) {
             waBtn.addEventListener('click', function () {
                 if (!enquiryForm.reportValidity()) return;
                 var v = readEnquiry();
                 trackPortfolioEvent('generate_lead', { method: 'whatsapp', link_location: 'project_enquiry_form', service: v.service });
                 trackPortfolioEvent('project_enquiry_whatsapp', { service: v.service });
-                window.open('https://wa.me/' + ENQUIRY_WHATSAPP + '?text=' + encodeURIComponent('Hi Maria, I have a project enquiry.\n\n' + enquiryText(v)), '_blank', 'noopener');
+                window.open('https://wa.me/' + ENQUIRY_WHATSAPP + '?text=' + encodeURIComponent('Hi Maria, I have a project enquiry.\\n\\n' + enquiryText(v)), '_blank', 'noopener');
             });
         }
     }
