@@ -73,7 +73,7 @@
         function enquiryText(v) {
             return ['Name: ' + v.name, 'Email: ' + v.email, 'Service: ' + v.service,
                 'Budget: ' + v.budget, '', 'Project details:', v.message,
-                '', 'Sent from the imadi.tech project enquiry form.'].join('\\n');
+                '', 'Sent from the imadi.tech project enquiry form.'].join('\n');
         }
         function say(text, ok) {
             if (!status) return;
@@ -112,7 +112,7 @@
                 var v = readEnquiry();
                 trackPortfolioEvent('generate_lead', { method: 'whatsapp', link_location: 'project_enquiry_form', service: v.service });
                 trackPortfolioEvent('project_enquiry_whatsapp', { service: v.service });
-                window.open('https://wa.me/' + ENQUIRY_WHATSAPP + '?text=' + encodeURIComponent('Hi Maria, I have a project enquiry.\\n\\n' + enquiryText(v)), '_blank', 'noopener');
+                window.open('https://wa.me/' + ENQUIRY_WHATSAPP + '?text=' + encodeURIComponent('Hi Maria, I have a project enquiry.\n\n' + enquiryText(v)), '_blank', 'noopener');
             });
         }
     }
