@@ -415,7 +415,8 @@ a.card:hover, .exp-card:hover { box-shadow: var(--shadow); border-color: var(--a
 .ps-card .project-client { margin-bottom: 14px; }
 .ps p { margin: 0 0 10px; color: var(--body); font-size: .93rem; line-height: 1.55; }
 .ps-l { display: inline-block; font-size: .66rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-right: 8px; vertical-align: 1px; }
-.ps-p { color: #e0607a; background: rgba(224, 96, 122, .12); }
+.ps-p { color: #a51d3a; background: rgba(165, 29, 58, .10); }
+:root[data-theme="dark"] .ps-p { color: #ff9bad; background: rgba(255, 155, 173, .14); }
 .ps-s { color: var(--accent); background: var(--accent-soft); }
 .ps-card .arrow { margin-top: auto; padding-top: 6px; }
 .ps-short { border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
