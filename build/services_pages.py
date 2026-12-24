@@ -270,7 +270,7 @@ def services_hub():
             <h1>AI automation and software for growing businesses</h1>
             <p>IMADI Tech, founded by Maria Aziz in Karachi, builds automation that saves your team hours every week: WhatsApp chatbots,
             Instagram and Facebook marketing bots, email follow-ups, and custom ERP and business software. Our client work is live for businesses
-            in Pakistan, the UK, Canada and Kenya.</p>
+            in Pakistan, the UK, Canada, Kenya and the United States.</p>
             <div class="hero-actions" style="margin-top:22px;">
                 <a class="btn primary" href="{WA_MARIA}" target="_blank" rel="noopener" data-track="services_whatsapp">Tell us what you want to automate</a>
                 <a class="btn" href="/work/">See our work</a>
@@ -302,7 +302,7 @@ def services_hub():
         breadcrumb([("Home", "/"), ("Services", "/services/")]),
     ]
     write("/services/index.html", page("WhatsApp Chatbot, AI Automation & ERP Services in Karachi",
-                                       "WhatsApp chatbots, lead follow-up, Instagram and email automation, and custom ERP software, built by Maria Aziz in Karachi for clients in four countries.",
+                                       "WhatsApp chatbots, lead follow-up, Instagram and email automation, and custom ERP software, built by Maria Aziz in Karachi for clients in five countries.",
                                        "/services/", body, ld=ld))
     return "/services/"
 

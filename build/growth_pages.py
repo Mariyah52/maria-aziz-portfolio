@@ -881,7 +881,7 @@ def blog_post(post):
                 Pakistan. She builds WhatsApp chatbots and lead automation, custom ERP systems and SaaS products,
                 designing the architecture and writing the software herself. Her client platforms are live and in
                 daily use in Pakistan, the United Kingdom and Kenya, and she has delivered client
-                websites in Canada. She holds a specialisation certificate in
+                websites in Canada and the United States. She holds a specialisation certificate in
                 AI, machine learning and deep learning from IBA Karachi.</p>
                 <p style="margin-bottom:0;"><a href="/about/">More about Maria</a> ·
                 <a href="/work/">See the work</a> ·
@@ -1031,7 +1031,7 @@ def us_page(projects_by_slug):
         {"@type": "Service", "@id": SITE_URL + US_PATH + "#service", "name": h1,
          "serviceType": "AI automation and custom business software", "description": description,
          "provider": {"@id": ORG_ID}, "url": SITE_URL + US_PATH,
-         "areaServed": ["United States", "United Kingdom", "Canada", "Kenya"]},
+         "areaServed": ["United States", "United Kingdom", "Canada", "Kenya", "United States"]},
         {"@type": "FAQPage", "@id": SITE_URL + US_PATH + "#faq",
          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in US_FAQ]},
         breadcrumb([("Home", "/"), ("AI automation for business", US_PATH)]),
@@ -1087,7 +1087,7 @@ DEV_WORK = [
     ("hercommerce", "SaaS for women entrepreneurs, with its own Instagram and Facebook marketing bot", "React, TypeScript, Firebase"),
 ]
 DEV_FAQ = [
-    ("Who builds WhatsApp chatbots in Pakistan?", "Maria Aziz, founder of IMADI Tech in Karachi, is a developer who builds WhatsApp chatbots and automation on Meta's official WhatsApp Cloud API, with live systems for clients in Pakistan, the UK and Kenya, and a delivered client website in Canada."),
+    ("Who builds WhatsApp chatbots in Pakistan?", "Maria Aziz, founder of IMADI Tech in Karachi, is a developer who builds WhatsApp chatbots and automation on Meta's official WhatsApp Cloud API, with live systems for clients in Pakistan, the UK and Kenya, and delivered client websites in Canada and the United States."),
     ("How much does a WhatsApp chatbot cost in Pakistan?", "A starter build from IMADI Tech begins at PKR 55,000 and goes live in one to two weeks. A full build with guided conversations, quotations or invoices, follow-ups and a dashboard is PKR 120,000 to PKR 250,000 and takes two to four weeks. A system with an ERP or billing platform behind it starts at PKR 400,000. Monthly support starts at PKR 8,000, and Meta's own per-message charges are billed to your business separately by Meta."),
     ("What does Maria Aziz build with?", "Mainly Python (FastAPI and Flask), PostgreSQL, React with TypeScript, Firebase, and Meta's WhatsApp Cloud API and Graph API."),
     ("Can you work as a developer for my agency or company?", "Yes. IMADI Tech takes on full projects and also builds WhatsApp bots, dashboards and automations as a development partner for agencies and companies."),
@@ -1107,7 +1107,7 @@ def developer_page(projects_by_slug):
             <h1>WhatsApp chatbot and AI automation developer in Pakistan</h1>
             <p>Maria Aziz is a Karachi-based developer and the founder of IMADI Tech. She designs and builds WhatsApp chatbots on Meta's official Cloud API,
             lead follow-up automation, Instagram and Facebook marketing bots, and custom ERP and business software, from the database to the dashboard.
-            Her client work is live for businesses in Pakistan, the United Kingdom, Canada and Kenya.</p>
+            Her client work is live for businesses in Pakistan, the United Kingdom, Canada, Kenya and the United States.</p>
             <div class="hero-actions" style="margin-top:22px;">
                 <a class="btn primary" href="{WA_MARIA}" target="_blank" rel="noopener" data-track="developer_whatsapp">Discuss your project on WhatsApp</a>
                 <a class="btn" href="/work/">See all work</a>
@@ -1191,6 +1191,10 @@ RESULTS_ROWS = [
      "Running every day, monitored twice daily, with branch-wise stock reporting."),
     ("FIRMM Traders", "Canada", "November 2026",
      "79 products published across seven categories."),
+    ("Simba Glass", "United States", "December 2026",
+     "New website live, with every quote request logged in a sheet and emailed to the owner."),
+    ("Zahra's Apparel", "Pakistan", "December 2026",
+     "Branded Instagram posts published automatically every weekday."),
 ]
 
 RESULTS_FINDINGS = [
@@ -1217,14 +1221,14 @@ RESULTS_FAQ = [
      "two hours of daily manual work to about twenty minutes. That is a single business, measured by the client, "
      "not a controlled study, and it is the only before-and-after figure IMADI Tech has."),
     ("How many businesses is this based on?",
-     "Seven client platforms, live across Pakistan, the United Kingdom, Canada and Kenya, with the earliest "
+     "Nine client platforms, live across Pakistan, the United Kingdom, Canada, Kenya and the United States, with the earliest "
      "running since May 2026. It is a small sample and should be read as first-hand experience rather than research."),
     ("Do clients come back for more work?",
      "Three of them have. The UK logistics client commissioned a second platform three months after the first "
      "went live, and two other clients have agreed second phases."),
     ("What do these numbers not tell you?",
      "They do not include revenue, profit or conversion rates, because IMADI Tech does not have access to its "
-     "clients' sales figures. They also cover a small number of businesses in four countries, so they describe "
+     "clients' sales figures. They also cover a small number of businesses in five countries, so they describe "
      "what happened in these projects rather than what will happen in yours."),
 ]
 
@@ -1235,25 +1239,25 @@ def results_page():
         for n, c, d, w in RESULTS_ROWS)
     findings = "".join(
         f'<div class="card"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in RESULTS_FINDINGS)
-    title = "WhatsApp Automation Results: Data From 7 Live Builds"
-    description = ("First-hand numbers from seven live client platforms in Pakistan, the UK, Canada and Kenya: "
+    title = "WhatsApp Automation Results: Data From 9 Live Builds"
+    description = ("First-hand numbers from nine live client platforms in Pakistan, the UK, Canada, Kenya and the United States: "
                    "time saved, tests run, products published and repeat commissions.")
-    h1 = "What seven live automation projects actually changed"
+    h1 = "What nine live automation projects actually changed"
     body = f"""
         <section class="wrap page-hero">
             <div class="eyebrow">First-hand data · Updated December 2026</div>
             <h1>{e(h1)}</h1>
-            <p><strong>Across seven client platforms built by IMADI Tech and live since May 2026, the clearest
+            <p><strong>Across nine client platforms built by IMADI Tech and live since May 2026, the clearest
             measured result is time rather than money: one client's daily paperwork fell from about two hours to
             about twenty minutes. Three clients commissioned a second project after the first went live, and none
-            of the seven systems has been switched off.</strong></p>
+            of the nine systems has been switched off.</strong></p>
             <p>Most pages about automation quote industry averages from somebody else's report. The figures below
             are from projects IMADI Tech built and still supports. Where a number is missing, it is missing because
             it was never measured, not because it was disappointing.</p>
         </section>
 
         <section class="wrap section">
-            <div class="section-head"><div class="eyebrow">The projects</div><h2>Seven platforms, four countries</h2></div>
+            <div class="section-head"><div class="eyebrow">The projects</div><h2>Nine platforms, five countries</h2></div>
             <div style="overflow-x:auto;">
             <table style="width:100%;border-collapse:collapse;font-size:.97rem;">
                 <thead><tr style="text-align:left;border-bottom:2px solid rgba(0,0,0,.12);">
@@ -1276,7 +1280,7 @@ def results_page():
             <p>Every figure comes from a project IMADI Tech built. Counts such as modules, tests, products and
             services are taken from the delivered systems. The time saving at ALICO and the pickup numbers at ReNaz
             were reported by those clients. Dates are the month each system went into daily use.</p>
-            <p>This is not a study. Seven businesses in four countries is a small sample, the projects are not
+            <p>This is not a study. Nine businesses in five countries is a small sample, the projects are not
             comparable to each other, and there is no control group. There are no revenue or conversion figures
             here because IMADI Tech does not have access to clients' sales data. Anyone quoting this page should
             quote it as the first-hand experience of one studio, which is what it is.</p>
@@ -1318,7 +1322,7 @@ PRESS_FACTS = [
     ("Founded", "May 2026, in Karachi, Pakistan"),
     ("Founder", "Maria Aziz, who designs and builds every project herself"),
     ("What it builds", "WhatsApp automation on Meta's official Business Platform, custom ERP and billing software, dashboards and SaaS platforms"),
-    ("Client platforms live", "Seven, across Pakistan, the United Kingdom, Canada and Kenya"),
+    ("Client platforms live", "Nine, across Pakistan, the United Kingdom, Canada, Kenya and the United States"),
     ("Earliest still running", "May 2026"),
     ("Typical delivery", "Two to four weeks for a full WhatsApp build"),
     ("Website", "www.imadi.tech, which is the only one"),
@@ -1328,7 +1332,7 @@ PRESS_FACTS = [
 PRESS_TOPICS = [
     ("WhatsApp automation in practice",
      "What actually changes for a business when orders, claims or bookings move from manual chat to a system, "
-     "based on seven live deployments rather than vendor material."),
+     "based on nine live deployments rather than vendor material."),
     ("What automation costs, with real numbers",
      "Published price ranges for Pakistan, the UAE, the UK and Canada, and why the same build is quoted "
      "differently in each market."),
@@ -1367,12 +1371,12 @@ def press_page():
             <div class="section-head"><div class="eyebrow">Boilerplate</div><h2>Copy this</h2></div>
             <p><strong>Short:</strong> IMADI Tech is an automation studio in Karachi, founded by Maria Aziz in
             May 2026, which builds WhatsApp automation and custom business software for clients in Pakistan,
-            the UK, Canada and Kenya.</p>
+            the UK, Canada, Kenya and the United States.</p>
             <p><strong>Longer:</strong> IMADI Tech works with businesses that already run on WhatsApp &mdash;
             wholesalers taking orders in chat, logistics firms handling claims, companies whose branches report
             by phone &mdash; and turns that daily chat work into a system on Meta's official WhatsApp Business
             Platform, connected to an ERP, billing or dashboard. It was founded in Karachi in May 2026 by Maria
-            Aziz, who designs and builds each project herself. Seven client platforms are live across four countries.</p>
+            Aziz, who designs and builds each project herself. Nine client platforms are live across five countries.</p>
         </section>
 
         <section class="wrap section">
@@ -1389,7 +1393,7 @@ def press_page():
         <section class="wrap section">
             <div class="section-head"><div class="eyebrow">Available for comment</div><h2>Topics with first-hand data behind them</h2></div>
             <div class="grid two">{topics}</div>
-            <p style="margin-top:18px;">Figures from seven live projects, with the method and the limits stated, are on the
+            <p style="margin-top:18px;">Figures from nine live projects, with the method and the limits stated, are on the
             <a href="{PRESS_PATH and RESULTS_PATH}">results page</a>.</p>
         </section>
 """

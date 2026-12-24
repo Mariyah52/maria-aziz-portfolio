@@ -43,7 +43,7 @@ home_body = """
             <div>
                 <div class="eyebrow">Maria Aziz · Founder, IMADI Tech · Karachi</div>
                 <h1 style="font:700 clamp(2.4rem,5.6vw,4.2rem)/1.05 var(--display);letter-spacing:-.03em;margin:8px 0 20px;">Your Business Runs<br>on WhatsApp. I Build<br>the System Behind It.</h1>
-                <p style="color:var(--muted);font-size:1.12rem;max-width:560px;margin:0 0 18px;">Orders, invoices, claims, branch reporting, collection requests &mdash; the work your team does by hand inside WhatsApp, running instead as a tested system on the official WhatsApp Business Platform, with every enquiry visible in a dashboard or ERP. Since May 2026 I have delivered 7 client platforms for businesses in Pakistan, the UK and Kenya, all live and in daily use, plus a client website in Canada.</p>
+                <p style="color:var(--muted);font-size:1.12rem;max-width:560px;margin:0 0 18px;">Orders, invoices, claims, branch reporting, collection requests &mdash; the work your team does by hand inside WhatsApp, running instead as a tested system on the official WhatsApp Business Platform, with every enquiry visible in a dashboard or ERP. Since May 2026 I have delivered 9 client platforms for businesses in Pakistan, the UK, Kenya and the United States, all live and in daily use, plus client websites in Canada and the United States.</p>
                 <p style="color:var(--body);max-width:580px;margin:0 0 30px;">Every build starts with your actual workflow, not a template, and most go live in two to four weeks. Each project below names what the business was struggling with and the number that changed once it was running.</p>
                 <div class="hero-actions">
                     <a class="btn primary" href="/contact/?source=homepage" data-track="primary_cta">Discuss Your Project <span aria-hidden="true">↗</span></a>
@@ -59,7 +59,7 @@ home_body = """
             <div class="card">
                 <div class="eyebrow">IMADI Tech in short</div>
                 <h2 id="in-short" style="margin-top:6px;">What IMADI Tech does</h2>
-                <p>IMADI Tech is an automation studio in Karachi, Pakistan, founded by Maria Aziz in May 2026. It works with businesses that already run on WhatsApp &mdash; wholesalers taking orders in chat, logistics firms handling claims, parlours booking services, companies whose branches report through their phones &mdash; and turns that daily chat work into a system on the official WhatsApp Business Platform, connected to an ERP, billing or dashboard the owner can see. Projects have been delivered in Pakistan, the UK, Canada and Kenya.</p>
+                <p>IMADI Tech is an automation studio in Karachi, Pakistan, founded by Maria Aziz in May 2026. It works with businesses that already run on WhatsApp &mdash; wholesalers taking orders in chat, logistics firms handling claims, parlours booking services, companies whose branches report through their phones &mdash; and turns that daily chat work into a system on the official WhatsApp Business Platform, connected to an ERP, billing or dashboard the owner can see. Projects have been delivered in Pakistan, the UK, Canada, Kenya and the United States.</p>
                 <p style="margin-bottom:0;">If your enquiries arrive on WhatsApp, Instagram or through Facebook ads, the assistant replies instantly, shares prices and designs, sends quotations, follows up with the customers who go quiet, and records every lead in one place. <a href="/whatsapp-automation/">See how WhatsApp lead automation works</a> or read the <a href="/faq/">frequently asked questions</a>.</p>
             </div>
         </section>
@@ -78,9 +78,9 @@ home_body = """
 
         <section class="wrap section reveal" style="padding-top:0;">
             <div class="stat-band">
-                <div class="stat"><span class="stat-num">7</span><span class="stat-label">Client platforms built</span></div>
-                <div class="stat"><span class="stat-num">7</span><span class="stat-label">Live</span></div>
-                <div class="stat"><span class="stat-num">4</span><span class="stat-label">Countries: Pakistan, UK, Canada, Kenya</span></div>
+                <div class="stat"><span class="stat-num">9</span><span class="stat-label">Client platforms built</span></div>
+                <div class="stat"><span class="stat-num">9</span><span class="stat-label">Live</span></div>
+                <div class="stat"><span class="stat-num">5</span><span class="stat-label">Countries: Pakistan, UK, Canada, Kenya, USA</span></div>
                 <div class="stat"><span class="stat-num">358</span><span class="stat-label">Automated tests on one ERP</span><span class="stat-note">Checks that run automatically after every change</span></div>
             </div>
         </section>
@@ -134,7 +134,7 @@ HOME_FAQ = [
     ("Who builds WhatsApp chatbots and automation in Karachi?",
      "IMADI Tech, founded by Maria Aziz in Karachi, Pakistan, builds WhatsApp chatbots and automation for lead "
      "capture, quotations and follow-ups. Since May 2026 it has delivered client platforms for businesses in "
-     "Pakistan, the UK and Kenya, all live and in daily use, and a client website in Canada."),
+     "Pakistan, the UK, Kenya and the United States, all live and in daily use, and client websites in Canada and the United States."),
     ("Who is Maria Aziz?",
      "Maria Aziz is the founder of IMADI Tech, based in Karachi, Pakistan. She builds AI-powered business software, "
      "including WhatsApp chatbots, ERP systems and SaaS products, and studied at the University of Karachi with an "
@@ -149,7 +149,7 @@ HOME_FAQ = [
      "billing or a full dashboard behind it takes longer, and the timeline is agreed before any work starts."),
     ("Does IMADI Tech work with clients outside Pakistan?",
      "Yes. IMADI Tech works remotely from Karachi and has delivered WhatsApp bots, ERP systems and SaaS platforms "
-     "for businesses in Pakistan, the United Kingdom, Canada and Kenya. It also takes on clients in the UAE."),
+     "for businesses in Pakistan, the United Kingdom, Canada, Kenya and the United States. It also takes on clients in the UAE."),
     ("What technology does IMADI Tech use?",
      "IMADI Tech builds with Python, FastAPI, Flask, PostgreSQL, React, TypeScript and Firebase, connects to "
      "Meta's WhatsApp Cloud API, and integrates large language models for AI chat and automation."),
@@ -196,7 +196,7 @@ about_body = """
             <h1>Maria Aziz</h1>
             <p style="font-weight:700;color:var(--ink);font-size:1.15rem;margin:-6px 0 20px;">AI Product Founder &amp; Technology Entrepreneur</p>
             <p>I build practical technology solutions around real-world problems, working across AI-powered products, machine learning, natural language processing, automation, conversational systems and SaaS.</p>
-            <p>My approach begins with understanding the people, processes and challenges behind a problem before selecting the technology. Since May 2026, I have delivered seven client projects for businesses in Pakistan, the United Kingdom, Canada and Kenya, every one of them live, alongside my own SaaS products.</p>
+            <p>My approach begins with understanding the people, processes and challenges behind a problem before selecting the technology. Since May 2026, I have delivered nine client projects for businesses in Pakistan, the United Kingdom, Canada, Kenya and the United States, every one of them live, alongside my own SaaS products.</p>
             <div style="display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:.86rem;margin-top:22px;">
                 <span>📍 Karachi, Sindh, Pakistan</span>
                 <span>🏢 Founder &amp; AI Specialist</span>
@@ -359,7 +359,7 @@ write("/about/index.html", page(
     # someone searching this common name could not tell it was the right
     # person. Both now lead with the facts that identify her.
     "Maria Aziz \u2014 AI Automation Founder in Karachi | IMADI Tech",
-    "Maria Aziz founded IMADI Tech in Karachi. She builds WhatsApp chatbots, ERP systems, SaaS and websites for businesses in Pakistan, the UK, Canada and Kenya.",
+    "Maria Aziz founded IMADI Tech in Karachi. She builds WhatsApp chatbots, ERP systems, SaaS and websites for businesses in Pakistan, the UK, Canada, Kenya and the United States.",
     "/about/",
     about_body + related(
         ("/work/", "The projects behind this"),
@@ -904,7 +904,7 @@ write("/404.html", page(
 # Live domain: www.imadi.tech (the apex domain should redirect to www).
 SITE_URL_PLACEHOLDER = "https://www.imadi.tech"
 import seo_pages
-sitemap_paths = ["/", "/about/", "/work/", "/media/", "/contact/"] + seo_pages.build()
+sitemap_paths = ["/", "/about/", "/work/", "/media/", "/contact/", "/ai-agents/", "/blog/ai-agents-for-business/"] + seo_pages.build()
 sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 from generate import lastmod as _lastmod
 for p in sitemap_paths:

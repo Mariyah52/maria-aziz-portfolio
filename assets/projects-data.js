@@ -174,6 +174,8 @@ window.PROJECTS = [
       "Quote request form",
       "Every enquiry logged in a Google Sheet with a status column",
       "New-lead email alerts to the owner",
+      "Up to three follow-up emails once a lead is marked Quoted",
+      "A Google review request when a job is marked Done",
       "Runs on the client's own accounts",
       "One year of maintenance"
     ],

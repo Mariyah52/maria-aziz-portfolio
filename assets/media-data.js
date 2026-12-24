@@ -21,6 +21,8 @@ window.MEDIA_FORM_URL = "";
 
 window.MEDIA = {
   videos: [
+    { title: "Simba Glass: new website and lead follow-up", project: "simba-glass", caption: "Live client site · simbaglasstx.com", src: "/assets/media/simba-glass.mp4", webm: "/assets/media/simba-glass.webm", poster: "/assets/media/simba-glass-poster.jpg" },
+    { title: "Zahra's Apparel: how Instagram posting runs", project: "zahras-apparel", caption: "Live client system · animated walkthrough with real posts", src: "/assets/media/zahras-apparel.mp4", webm: "/assets/media/zahras-apparel.webm", poster: "/assets/media/zahras-apparel-poster.jpg" },
     { title: "FIRMM Traders: wholesale food distribution site", project: "firmm-traders", caption: "Live client site · firmmtraders.com", src: "/assets/media/firmm-traders.mp4", webm: "/assets/media/firmm-traders.webm", poster: "/assets/media/firmm-traders-poster.jpg" },
     { title: "Farmaz'ona Parlour Dashboard: billing, stock and daily closing", project: "farmazona", caption: "Live · demo data in this video", src: "/assets/media/farmazona.mp4", webm: "/assets/media/farmazona.webm", poster: "/assets/media/farmazona-poster.jpg" },
     { title: "AI Commerce Engine: ERP to AI to online store", project: "ai-commerce-engine", caption: "Kenyan fashion & lifestyle retailer · IMADI Tech on daily operations, testing and fixes", src: "/assets/media/ximi-commerce.mp4", webm: "/assets/media/ximi-commerce.webm", poster: "/assets/media/ximi-commerce-poster.jpg" },

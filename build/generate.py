@@ -51,7 +51,7 @@ SITE_GRAPH = [
                         "It builds WhatsApp chatbots and lead automation, custom ERP and business management "
                         "systems, and SaaS products for small and mid-sized businesses."),
         "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressRegion": "Sindh", "addressCountry": "PK"},
-        "areaServed": ["Pakistan", "United Arab Emirates", "United Kingdom", "Canada", "Kenya"],
+        "areaServed": ["Pakistan", "United Arab Emirates", "United Kingdom", "Canada", "Kenya", "United States"],
         "knowsAbout": ["WhatsApp chatbots", "WhatsApp Business API", "Lead follow-up automation",
                        "Business process automation", "ERP systems", "SaaS development", "AI chatbots"],
         "sameAs": ["https://www.facebook.com/profile.php?id=61595887345917",
@@ -73,7 +73,7 @@ SITE_GRAPH = [
                         "She builds WhatsApp chatbots and lead automation, custom ERP and business management "
                         "systems, and SaaS products, designing the architecture and writing the software herself. "
                         "Her client platforms are live and in daily use in Pakistan, the United Kingdom and Kenya, "
-                        "and she has delivered client websites in Canada."),
+                        "and she has delivered client websites in Canada and the United States."),
         "homeLocation": {"@type": "Place", "name": "Karachi, Pakistan"},
         "workLocation": {"@type": "Place", "name": "Karachi, Sindh, Pakistan"},
         "knowsLanguage": ["en", "ur"],
@@ -265,8 +265,32 @@ def page(title, description, path, body, extra_head="", extra_scripts="", ld=Non
 CHANGED = set()  # paths whose content this build actually altered
 
 
+# These pages were edited directly in HTML after they were generated, so the
+# live file is newer than its template. The build must not overwrite them:
+# edit the HTML itself, or move the change into the template and remove the
+# path from this list.
+HAND_EDITED = {
+    "/about/index.html",
+    "/ai-automation-for-business/index.html",
+    "/blog/index.html",
+    "/blog/why-businesses-lose-whatsapp-leads/index.html",
+    "/case-study/ai-commerce-engine/index.html",
+    "/case-study/company-monitor/index.html",
+    "/case-study/uk-logistics-erp/index.html",
+    "/case-study/uk-logistics-whatsapp/index.html",
+    "/contact/index.html",
+    "/index.html",
+    "/services/index.html",
+    "/whatsapp-automation/dubai-uae/index.html",
+    "/whatsapp-automation/united-kingdom/index.html",
+}
+
+
 def write(path, content):
     full = os.path.join(ROOT, path.lstrip("/"))
+    if "/" + path.lstrip("/") in HAND_EDITED and os.path.exists(full):
+        print("kept (hand edited)", path)
+        return False
     os.makedirs(os.path.dirname(full), exist_ok=True)
     # Leave an unchanged file alone. Its modification date is what tells the
     # sitemap when the page really last changed, and rewriting identical
