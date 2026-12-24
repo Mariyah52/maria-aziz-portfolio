@@ -119,7 +119,7 @@ POINTS = [
     (12, "Spend twenty minutes a week on the system itself",
      "The reason automation quietly stops being used is almost never the software — "
      "it is that nobody looks at it. Twenty minutes a week: read the enquiries you lost, "
-     "fix one answer, update one price. Across seven live platforms built by IMADI Tech, "
+     "fix one answer, update one price. Across nine live platforms built by IMADI Tech, "
      "the ones still in daily use are the ones where somebody looks every week.",
      "Put it in the calendar now, same time every week, with a name against it."),
 ]
@@ -135,11 +135,11 @@ CLOSING = (
 )
 
 FOOTER_FACTS = (
-    "IMADI Tech is the automation studio of Maria Aziz, in Karachi, Pakistan. Seven client "
-    "platforms built since May 2026 are live in Pakistan, the United Kingdom, Canada and "
-    "Kenya. On one of them, a client's daily manual work fell from about two hours to about "
+    "IMADI Tech is the automation studio of Maria Aziz, in Karachi, Pakistan. Nine client "
+    "platforms built since May 2026 are live in Pakistan, the United Kingdom, Canada, "
+    "Kenya and the United States. On one of them, a client's daily manual work fell from about two hours to about "
     "twenty minutes. Three clients commissioned a second project after the first went live. "
-    "None of the seven has been switched off."
+    "None of the nine has been switched off."
 )
 
 
@@ -204,7 +204,7 @@ def playbook_page():
                 <p>{e(CLOSING)}</p>
                 <p style="margin-bottom:0;">
                     See <a href="/whatsapp-automation/">how the system works</a>,
-                    the <a href="/whatsapp-automation-results/">measured results from seven live builds</a>,
+                    the <a href="/whatsapp-automation-results/">measured results from nine live builds</a>,
                     or <a href="{WA_MARIA}" target="_blank" rel="noopener">message IMADI Tech on WhatsApp</a>.
                 </p>
             </div>

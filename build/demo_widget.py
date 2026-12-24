@@ -65,7 +65,7 @@ def demo_block(heading="Try it: the chat on the left, your dashboard on the righ
             </div>
 
             <p class="demo-note">The conversations and figures above are illustrative. The real
-            measured results from seven live builds &mdash; including what was never measured &mdash;
+            measured results from nine live builds &mdash; including what was never measured &mdash;
             are on the <a href="/whatsapp-automation-results/">results page</a>.</p>
         </section>
 """
