@@ -158,6 +158,61 @@ window.PROJECTS = [
     ]
   },
   {
+    slug: "simba-glass",
+    name: "Simba Glass: Website & Quote Automation",
+    tagline: "Client Work · Web & Automation",
+    client: "Simba Glass Inc., glass company · Houston, United States",
+    period: "Dec 2026 – Present",
+    categories: ["client", "web", "automation"],
+    featured: true,
+    status: "Live",
+    problem: "A Houston glass company wanted its website updated and its quote enquiries handled smoothly, without the owner having to manage the technology himself.",
+    challenge: "The system had to run on the client's own accounts and stay simple enough to use day to day: every enquiry in one sheet, with the owner updating a single status column.",
+    solution: "A new website with a quote request form connected to an automation: each enquiry is logged in a Google Sheet and the owner is alerted by email.",
+    features: [
+      "New website in a custom palette, built around the company logo",
+      "Quote request form",
+      "Every enquiry logged in a Google Sheet with a status column",
+      "New-lead email alerts to the owner",
+      "Runs on the client's own accounts",
+      "One year of maintenance"
+    ],
+    myRole: "Founder & AI Specialist. Designed and built the website, set up the enquiry automation and took it live.",
+    technology: ["WordPress", "Make", "Google Sheets", "Gmail"],
+    architecture: ["Website quote form", "Make scenario", "Google Sheet lead log", "Email alerts"],
+    innovation: "The owner follows every lead from a sheet he already understands, with no new software to learn.",
+    results: ["Live on simbaglasstx.com since December 2026"],
+    evidence: [
+      { label: "The live site: simbaglasstx.com", href: "https://simbaglasstx.com/" }
+    ]
+  },
+  {
+    slug: "zahras-apparel",
+    name: "Zahra's Apparel: Instagram Content System",
+    tagline: "Client Work · Content Automation",
+    client: "Zahra's Apparel, customised rida and bridal wear",
+    period: "Dec 2026 – Present",
+    categories: ["client", "automation"],
+    featured: true,
+    status: "Live",
+    problem: "A customised clothing brand needed a steady, consistent Instagram presence for its catalogue without preparing every post by hand.",
+    challenge: "Every post had to carry the brand logo, the same cream background and the colour details, and no design could repeat until the whole catalogue had been used.",
+    solution: "A content system that builds branded posts, carousels and reels from the catalogue, writes captions and hashtags, and publishes to Instagram on a fixed weekday schedule.",
+    features: [
+      "Branded post design with logo, cream background and colour details",
+      "Captions and hashtags written for each post",
+      "Weekly rhythm: single posts, a carousel and a reel",
+      "No design repeats until the whole catalogue has been used",
+      "Automatic weekday publishing at 6 PM Pakistan time"
+    ],
+    myRole: "Founder & AI Specialist. Designed the content system, built the post generator and set up automatic publishing.",
+    technology: ["Python", "GitHub Actions", "Instagram Graph API"],
+    architecture: ["Design catalogue", "Post builder", "Weekly content pack", "Scheduled publishing"],
+    innovation: "New catalogue photos are queued first, so fresh designs reach the page without extra planning.",
+    results: ["Publishing to Instagram since December 2026"],
+    evidence: []
+  },
+  {
     slug: "farmazona",
     name: "Farmaz'ona Parlour Dashboard",
     tagline: "Client Work · Business Automation",
@@ -455,6 +510,14 @@ window.PROJECTS = [
 
 /* Plain-language "problem in one line, solution in two" used on cards, the home page and the top of each case study. */
 window.PLAIN = {
+  "simba-glass": {
+    "problem": "A glass company in Houston needed a better website and an easy way to keep track of quote requests.",
+    "solution": "I built a new website where each quote request lands in a Google Sheet and the owner gets an email."
+  },
+  "zahras-apparel": {
+    "problem": "A clothing brand needed regular Instagram posts without making each one by hand.",
+    "solution": "I built a system that turns their design photos into branded posts and publishes them every weekday."
+  },
   "alico": {
     "problem": "Staff spent about 2 hours every day in Excel making quotations, invoices and bills, and tracking stock, payments and customer accounts.",
     "solution": "I built one app that does all of this, works even without internet and shares print-ready documents on WhatsApp. The same daily work now takes about 20 minutes."

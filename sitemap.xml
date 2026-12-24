@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.imadi.tech/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.imadi.tech/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://www.imadi.tech/about/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://www.imadi.tech/ai-agents/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.imadi.tech/work/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.imadi.tech/work/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://www.imadi.tech/media/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://www.imadi.tech/contact/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://www.imadi.tech/whatsapp-automation/</loc><lastmod>2026-12-01</lastmod></url>
@@ -46,4 +46,6 @@
   <url><loc>https://www.imadi.tech/case-study/marist-bot/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://www.imadi.tech/case-study/child-friendly-city-index/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://www.imadi.tech/case-study/overthinking-journal/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.imadi.tech/case-study/simba-glass/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.imadi.tech/case-study/zahras-apparel/</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>
