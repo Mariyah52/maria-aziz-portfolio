@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IMADI Tech demo - WhatsApp lead bot for All Things</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif}
+body{background:#1b1533;display:flex;justify-content:center}
+#app{width:100%;max-width:432px;height:100vh;height:100dvh;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+header{background:#1b1533;color:#fff;padding:10px 14px}header small{color:#b9a8ff;font-size:11px}header h1{font-size:15px}
+#cap{background:#6a3df0;color:#fff;font-size:16px;font-weight:600;padding:10px 14px;min-height:64px;display:flex;align-items:center}
+nav{display:flex;border-bottom:1px solid #ddd}nav button{flex:1;border:0;background:#fff;padding:9px 0;font-size:12px;color:#666;cursor:pointer}nav button.on{color:#6a3df0;font-weight:700;border-bottom:3px solid #6a3df0}
+main{flex:1;overflow-y:auto;background:#efe7de;padding:10px}
+.m{max-width:82%;padding:8px 10px;border-radius:10px;margin-bottom:7px;font-size:13.5px;line-height:1.35;background:#fff;white-space:pre-line}
+.me{margin-left:auto;background:#d9fdd3}.tag{display:block;font-size:10px;color:#6a3df0;font-weight:700}
+.sys{margin:6px auto;background:#fff3c4;font-size:11.5px;text-align:center;border-radius:8px;padding:5px 8px;max-width:92%}
+.card{background:#fff;border-radius:10px;padding:11px;margin-bottom:8px;font-size:13px;line-height:1.5}.card b{font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:11.5px}th{background:#188038;color:#fff;text-align:left}td,th{border:1px solid #ddd;padding:7px 5px}tr.new td{background:#e2f6e6}
+.pill{display:inline-block;border-radius:20px;padding:2px 8px;font-size:11px;background:#eee}.g{background:#d9fdd3}.y{background:#fff3c4}
+footer{padding:9px;background:#fff;border-top:1px solid #ddd;display:flex;gap:8px}
+footer button{flex:1;padding:12px;border-radius:24px;border:1px solid #6a3df0;background:#fff;color:#6a3df0;font-size:14px;font-weight:700;cursor:pointer}footer #next{background:#6a3df0;color:#fff;flex:2}
+.foot{font-size:10px;text-align:center;color:#777;padding:0 0 5px}
+body.v footer,body.v .foot{display:none}
+</style></head><body><div id="app">
+<header><small>Demo by IMADI Tech (imadi.tech) &middot; sample data</small><h1>WhatsApp Lead Bot for All Things</h1></header>
+<div id="cap" aria-live="polite"></div>
+<nav></nav><main></main>
+<footer><button id="back">Back</button><button id="next">Next</button></footer>
+<div class="foot">Concept demo, not connected to any live account. <a href="https://wa.me/923153205484" target="_blank" rel="noopener">Questions? WhatsApp IMADI Tech</a></div></div>
+<script>
+const T=['Chat','Sheet','Shopify','Follow-ups'];
+const C=[['c','Hi! I saw your ad for the Steel Cutting Board.'],
+['b','Hello! Thank you for contacting All Things.\nSteel Cutting Board: Rs. 2,000 with free delivery.\n\nWould you like to order?'],
+['c','Yes, I want one.'],['b','Great! Please share your name, city and full address.'],
+['c','Ayesha, Karachi, House 12, Block 5, Gulshan (sample)'],['b','Thank you, Ayesha. Order summary:\n1 x Steel Cutting Board\nTotal: Rs. 2,000 (Cash on Delivery)\n\nReply CONFIRM to place your order.'],
+['c','CONFIRM'],['b','Your order #DEMO-1042 is placed. We will send tracking details here.'],
+['c','Can you deliver before Friday?'],['o','Hi Ayesha, this is the All Things team. Yes, we will try our best to deliver before Friday.']];
+// [tab, messages shown, lead stage, caption]
+const S=[[0,1,0,'1. A customer taps your Meta ad and messages you on WhatsApp'],
+[1,1,1,'2. The lead is saved in Google Sheets automatically'],
+[0,2,1,'3. The bot replies instantly with price and delivery'],
+[3,2,1,'4. No reply? Polite follow-ups are scheduled'],
+[0,5,2,'5. Customer replies, follow-ups stop, details are collected'],
+[0,8,3,'6. Order is confirmed inside the chat'],
+[2,8,3,'7. The order appears in Shopify'],
+[1,8,3,'8. The Sheet updates the lead to Order Placed'],
+[0,10,3,'9. Coexistence: your team replies from the same number on the phone, and the bot pauses'],
+[1,10,3,'One number. Every ad lead tracked, followed up and recorded.']];
+const L=['Save this lead','Get the bot reply','See follow-ups','Reply: Yes, I want one','Confirm the order','Check Shopify','Check the Sheet','Ask a delivery question','See the final Sheet','Start again'];
+let i=0;const $=q=>document.querySelector(q);
+function view(t,n,st){
+ if(t==0)return C.slice(0,n).map(([w,x])=>(w=='o'?'<div class="sys">Team replied from the WhatsApp Business app. Bot paused for this chat.</div>':'')+`<div class="m ${w!='c'?'me':''}">${w!='c'?'<span class="tag">'+(w=='b'?'BOT':'TEAM (phone)')+'</span>':''}${x}</div>`).join('');
+ if(t==1){const s=['New lead','New lead','Interested','Order placed'][st];return `<table><tr><th>Name</th><th>Source</th><th>Product</th><th>Status</th></tr><tr><td>Bilal</td><td>Meta ad</td><td>Organiser box</td><td><span class="pill y">Follow-up 2</span></td></tr><tr><td>Sana</td><td>Meta ad</td><td>Cookware</td><td><span class="pill g">Order placed</span></td></tr>${st?`<tr class="new"><td>${st>1?'Ayesha':'+92 3XX XXXXXXX'}</td><td>Meta ad</td><td>Cutting board</td><td><span class="pill ${st==3?'g':'y'}">${s}</span></td></tr>`:''}</table>`}
+ if(t==2)return st==3?'<div class="card"><b>Order #DEMO-1042</b> <span class="pill y">Unfulfilled</span><br>Customer: Ayesha, Karachi<br>1 x Steel Cutting Board<br>Total: Rs. 2,000<br>Payment: Cash on Delivery<br>Tag: whatsapp-meta-ad</div>':'<div class="card">No order from this lead yet.</div>';
+ return st>1?'<div class="card"><b>Follow-ups stopped</b><br>The customer replied.</div>':[['After 3 hours','Just checking, would you like us to reserve your cutting board?'],['Next day','Free delivery is included. Reply YES to order.'],['Day 3','Last reminder from us. We are here if you have any questions.']].map(a=>`<div class="card"><b>${a[0]}</b> <span class="pill y">Scheduled</span><br>${a[1]}</div>`).join('')}
+function draw(){const[t,n,st,c]=S[i];$('#cap').textContent=c;show(t);$('#back').style.visibility=i?'visible':'hidden';$('#next').textContent=L[i]}
+function show(t){const[,n,st]=S[i];$('nav').innerHTML=T.map((x,k)=>`<button class="${k==t?'on':''}" onclick="show(${k})">${x}</button>`).join('');const m=$('main');m.style.background=t==0?'#efe7de':'#f3f3f6';m.innerHTML=view(t,n,st);m.scrollTop=t==0?m.scrollHeight:0}
+$('#next').onclick=()=>{i=(i+1)%S.length;draw()};$('#back').onclick=()=>{i=Math.max(0,i-1);draw()};draw();
+</script></body></html>
