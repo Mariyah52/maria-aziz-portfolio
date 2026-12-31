@@ -21,6 +21,7 @@ window.MEDIA_FORM_URL = "";
 
 window.MEDIA = {
   videos: [
+    { title: "WhatsApp lead bot: ad message to order", project: "WhatsApp automation", caption: "Concept demo · sample store and data", src: "/assets/media/whatsapp-lead-bot.mp4", webm: "/assets/media/whatsapp-lead-bot.webm", poster: "/assets/media/whatsapp-lead-bot-poster.jpg" },
     { title: "Simba Glass: new website and lead follow-up", project: "simba-glass", caption: "Live client site · simbaglasstx.com", src: "/assets/media/simba-glass.mp4", webm: "/assets/media/simba-glass.webm", poster: "/assets/media/simba-glass-poster.jpg" },
     { title: "Zahra's Apparel: how Instagram posting runs", project: "zahras-apparel", caption: "Live client system · animated walkthrough with real posts", src: "/assets/media/zahras-apparel.mp4", webm: "/assets/media/zahras-apparel.webm", poster: "/assets/media/zahras-apparel-poster.jpg" },
     { title: "FIRMM Traders: wholesale food distribution site", project: "firmm-traders", caption: "Live client site · firmmtraders.com", src: "/assets/media/firmm-traders.mp4", webm: "/assets/media/firmm-traders.webm", poster: "/assets/media/firmm-traders-poster.jpg" },
