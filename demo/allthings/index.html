@@ -2,54 +2,66 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif}
 body{background:#1b1533;display:flex;justify-content:center}
-#app{width:100%;max-width:432px;height:100vh;height:100dvh;background:#fff;display:flex;flex-direction:column;overflow:hidden}
-header{background:#1b1533;color:#fff;padding:10px 14px}header small{color:#b9a8ff;font-size:11px}header h1{font-size:15px}
-#cap{background:#6a3df0;color:#fff;font-size:16px;font-weight:600;padding:10px 14px;min-height:64px;display:flex;align-items:center}
+#app{width:100%;max-width:440px;height:100vh;height:100dvh;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+header{background:#1b1533;color:#fff;padding:9px 14px;display:flex;justify-content:space-between;align-items:center}header small{color:#b9a8ff;font-size:11px;display:block}header h1{font-size:14px}
+#reset{background:none;border:1px solid #b9a8ff;color:#fff;border-radius:16px;padding:6px 10px;font-size:12px;cursor:pointer}
+#cap{background:#6a3df0;color:#fff;font-size:13px;font-weight:600;padding:8px 14px}
 nav{display:flex;border-bottom:1px solid #ddd}nav button{flex:1;border:0;background:#fff;padding:9px 0;font-size:12px;color:#666;cursor:pointer}nav button.on{color:#6a3df0;font-weight:700;border-bottom:3px solid #6a3df0}
-main{flex:1;overflow-y:auto;background:#efe7de;padding:10px}
-.m{max-width:82%;padding:8px 10px;border-radius:10px;margin-bottom:7px;font-size:13.5px;line-height:1.35;background:#fff;white-space:pre-line}
+main{flex:1;overflow-y:auto;background:#efe7de;padding:10px;min-height:0}
+.m{width:fit-content;max-width:84%;padding:8px 10px;border-radius:10px;margin-bottom:7px;font-size:13.5px;line-height:1.35;background:#fff;white-space:pre-line;overflow-wrap:anywhere}
 .me{margin-left:auto;background:#d9fdd3}.tag{display:block;font-size:10px;color:#6a3df0;font-weight:700}
 .sys{margin:6px auto;background:#fff3c4;font-size:11.5px;text-align:center;border-radius:8px;padding:5px 8px;max-width:92%}
-.card{background:#fff;border-radius:10px;padding:11px;margin-bottom:8px;font-size:13px;line-height:1.5}.card b{font-size:14px}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:11.5px}th{background:#188038;color:#fff;text-align:left}td,th{border:1px solid #ddd;padding:7px 5px}tr.new td{background:#e2f6e6}
-.pill{display:inline-block;border-radius:20px;padding:2px 8px;font-size:11px;background:#eee}.g{background:#d9fdd3}.y{background:#fff3c4}
-footer{padding:9px;background:#fff;border-top:1px solid #ddd;display:flex;gap:8px}
-footer button{flex:1;padding:12px;border-radius:24px;border:1px solid #6a3df0;background:#fff;color:#6a3df0;font-size:14px;font-weight:700;cursor:pointer}footer #next{background:#6a3df0;color:#fff;flex:2}
-.foot{font-size:10px;text-align:center;color:#777;padding:0 0 5px}
-body.v footer,body.v .foot{display:none}
+.card{background:#fff;border-radius:10px;padding:11px;margin-bottom:8px;font-size:13px;line-height:1.5}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:11.5px}th{background:#188038;color:#fff;text-align:left}td,th{border:1px solid #ddd;padding:7px 5px}tr.new td{background:#eef6ff}
+.pill{display:inline-block;border-radius:12px;padding:2px 8px;font-size:11px;background:#e8e8e8}.Ordered{background:#c9f5c0}.Hot{background:#ffd9c2}.Warm,.New{background:#fff0b3}.Cold{background:#d6e6ff}
+#dock{border-top:1px solid #ddd;padding:7px 8px}
+#chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}#chips button{white-space:nowrap;border:1px solid #6a3df0;color:#6a3df0;background:#fff;border-radius:16px;padding:6px 10px;font-size:12px;cursor:pointer}
+.who{display:flex;gap:6px;margin-bottom:6px}.who button{flex:1;padding:6px;border:1px solid #ccc;background:#fff;border-radius:8px;font-size:12px;cursor:pointer}.who button.on{background:#1b1533;color:#fff;border-color:#1b1533}
+form{display:flex;gap:6px}input{flex:1;min-width:0;border:1px solid #ccc;border-radius:22px;padding:10px 14px;font-size:16px}form button{border:0;background:#6a3df0;color:#fff;border-radius:22px;padding:0 16px;font-weight:700;cursor:pointer}
+.foot{font-size:10px;text-align:center;color:#777;padding:5px 0 0}
 </style></head><body><div id="app">
-<header><small>Demo by IMADI Tech (imadi.tech) &middot; sample data</small><h1>WhatsApp Lead Bot for All Things</h1></header>
-<div id="cap" aria-live="polite"></div>
-<nav></nav><main></main>
-<footer><button id="back">Back</button><button id="next">Next</button></footer>
-<div class="foot">Concept demo, not connected to any live account. <a href="https://wa.me/923153205484" target="_blank" rel="noopener">Questions? WhatsApp IMADI Tech</a></div></div>
+<header><div><small>Demo by IMADI Tech (imadi.tech) &middot; sample data</small><h1>WhatsApp Lead Bot for All Things</h1></div><button id="reset">Restart</button></header>
+<div id="cap" aria-live="polite"></div><nav></nav><main></main>
+<div id="dock"><div id="chips"></div><div class="who"><button id="wc">Type as Customer</button><button id="wo">Type as Owner</button></div>
+<form><input id="t" autocomplete="off" aria-label="Message"><button>Send</button></form>
+<div class="foot">Scripted concept demo, not connected to any live account. <a href="https://wa.me/923153205484" target="_blank" rel="noopener">WhatsApp IMADI Tech</a></div></div></div>
 <script>
-const T=['Chat','Sheet','Shopify','Follow-ups'];
-const C=[['c','Hi! I saw your ad for the Steel Cutting Board.'],
-['b','Hello! Thank you for contacting All Things.\nSteel Cutting Board: Rs. 2,000 with free delivery.\n\nWould you like to order?'],
-['c','Yes, I want one.'],['b','Great! Please share your name, city and full address.'],
-['c','Ayesha, Karachi, House 12, Block 5, Gulshan (sample)'],['b','Thank you, Ayesha. Order summary:\n1 x Steel Cutting Board\nTotal: Rs. 2,000 (Cash on Delivery)\n\nReply CONFIRM to place your order.'],
-['c','CONFIRM'],['b','Your order #DEMO-1042 is placed. We will send tracking details here.'],
-['c','Can you deliver before Friday?'],['o','Hi Ayesha, this is the All Things team. Yes, we will try our best to deliver before Friday.']];
-// [tab, messages shown, lead stage, caption]
-const S=[[0,1,0,'1. A customer taps your Meta ad and messages you on WhatsApp'],
-[1,1,1,'2. The lead is saved in Google Sheets automatically'],
-[0,2,1,'3. The bot replies instantly with price and delivery'],
-[3,2,1,'4. No reply? Polite follow-ups are scheduled'],
-[0,5,2,'5. Customer replies, follow-ups stop, details are collected'],
-[0,8,3,'6. Order is confirmed inside the chat'],
-[2,8,3,'7. The order appears in Shopify'],
-[1,8,3,'8. The Sheet updates the lead to Order Placed'],
-[0,10,3,'9. Coexistence: your team replies from the same number on the phone, and the bot pauses'],
-[1,10,3,'One number. Every ad lead tracked, followed up and recorded.']];
-const L=['Save this lead','Get the bot reply','See follow-ups','Reply: Yes, I want one','Confirm the order','Check Shopify','Check the Sheet','Ask a delivery question','See the final Sheet','Start again'];
-let i=0;const $=q=>document.querySelector(q);
-function view(t,n,st){
- if(t==0)return C.slice(0,n).map(([w,x])=>(w=='o'?'<div class="sys">Team replied from the WhatsApp Business app. Bot paused for this chat.</div>':'')+`<div class="m ${w!='c'?'me':''}">${w!='c'?'<span class="tag">'+(w=='b'?'BOT':'TEAM (phone)')+'</span>':''}${x}</div>`).join('');
- if(t==1){const s=['New lead','New lead','Interested','Order placed'][st];return `<table><tr><th>Name</th><th>Source</th><th>Product</th><th>Status</th></tr><tr><td>Bilal</td><td>Meta ad</td><td>Organiser box</td><td><span class="pill y">Follow-up 2</span></td></tr><tr><td>Sana</td><td>Meta ad</td><td>Cookware</td><td><span class="pill g">Order placed</span></td></tr>${st?`<tr class="new"><td>${st>1?'Ayesha':'+92 3XX XXXXXXX'}</td><td>Meta ad</td><td>Cutting board</td><td><span class="pill ${st==3?'g':'y'}">${s}</span></td></tr>`:''}</table>`}
- if(t==2)return st==3?'<div class="card"><b>Order #DEMO-1042</b> <span class="pill y">Unfulfilled</span><br>Customer: Ayesha, Karachi<br>1 x Steel Cutting Board<br>Total: Rs. 2,000<br>Payment: Cash on Delivery<br>Tag: whatsapp-meta-ad</div>':'<div class="card">No order from this lead yet.</div>';
- return st>1?'<div class="card"><b>Follow-ups stopped</b><br>The customer replied.</div>':[['After 3 hours','Just checking, would you like us to reserve your cutting board?'],['Next day','Free delivery is included. Reply YES to order.'],['Day 3','Last reminder from us. We are here if you have any questions.']].map(a=>`<div class="card"><b>${a[0]}</b> <span class="pill y">Scheduled</span><br>${a[1]}</div>`).join('')}
-function draw(){const[t,n,st,c]=S[i];$('#cap').textContent=c;show(t);$('#back').style.visibility=i?'visible':'hidden';$('#next').textContent=L[i]}
-function show(t){const[,n,st]=S[i];$('nav').innerHTML=T.map((x,k)=>`<button class="${k==t?'on':''}" onclick="show(${k})">${x}</button>`).join('');const m=$('main');m.style.background=t==0?'#efe7de':'#f3f3f6';m.innerHTML=view(t,n,st);m.scrollTop=t==0?m.scrollHeight:0}
-$('#next').onclick=()=>{i=(i+1)%S.length;draw()};$('#back').onclick=()=>{i=Math.max(0,i-1);draw()};draw();
+const $=q=>document.querySelector(q),T=['Chat','Sheet','Shopify','Follow-ups'];
+let S,tab=0,who='c';
+function reset(){S={log:[],stage:'start',status:'',paused:false,details:'',fu:0,order:false,name:'New contact'};tab=0;who='c';$('#cap').textContent='You are the customer. Type a message or tap a suggestion.';draw()}
+const add=(w,x)=>S.log.push([w,x]),bot=x=>add('b',x),say=x=>$('#cap').textContent=x;
+function customer(x){const s=x.toLowerCase();add('c',x);if(!S.status)S.status='New';S.fu=0;
+ if(S.paused){say('The owner is handling this chat, so the bot stays quiet.');return}
+ if(/\b(no|nope|not interested|don'?t want|do not want|cancel|stop)\b/.test(s)){if(S.order){bot('I have noted your request. Our team will contact you about your order.');S.paused=true;say('Cancel request after an order: passed to the owner.');return}S.status='Cold';S.stage='cold';bot('No problem. Thank you for your time. Message us any time if you change your mind.');say('Lead marked COLD. Follow-ups are stopped.');return}
+ if(S.order){bot('Thank you. Our team will reply to you shortly.');say('Question after the order: switch to Owner and reply.');return}
+ if(/\b(later|think|maybe|expensive|costly)\b/.test(s)){S.status='Warm';bot(/expensive|costly/.test(s)?'I understand. The price of Rs. 2,000 includes free delivery. Would you like to order?':'Sure, take your time. We will check with you later.');say('Lead marked WARM. Follow-ups are scheduled.');return}
+ const q=/\?|\b(price|cost|how much|deliver|delivery|cash|cod|payment)\b/.test(s);
+ if(q){S.status=S.status=='New'||S.status=='Cold'?'Warm':S.status;if(S.stage=='start'||S.stage=='cold')S.stage='offer';
+  bot(/deliver/.test(s)?'Delivery is free. Our team will confirm the delivery date for your city.':/cash|cod|payment/.test(s)?'Yes, Cash on Delivery is available.':'Steel Cutting Board: Rs. 2,000 with free delivery.\nWould you like to order?');say('Bot answered. Lead marked '+S.status.toUpperCase()+'.');return}
+ if((S.stage=='offer'||S.stage=='cold')&&/\b(yes|yeah|sure|ok|okay|order|want|buy)\b/.test(s)){S.stage='details';S.status='Hot';bot('Great! Please share your name, city and full address.');say('Lead marked HOT.');return}
+ if(S.stage=='details'){S.details=x;S.name=x.split(',')[0].slice(0,20);S.stage='confirm';bot('Order summary:\n1 x Steel Cutting Board\nTotal: Rs. 2,000 (Cash on Delivery)\nDetails: '+x+'\n\nReply CONFIRM to place your order.');say('Details collected.');return}
+ if(S.stage=='confirm'&&/\b(confirm|yes|ok|okay)\b/.test(s)){S.order=true;S.status='Ordered';S.stage='done';bot('Your order #DEMO-1042 is placed. We will send tracking details here.');say('Order created. Check the Shopify and Sheet tabs.');return}
+ if(S.stage=='confirm'){bot('Please reply CONFIRM to place the order, or NO to cancel.');return}
+ S.stage='offer';S.status=S.status=='New'?'Warm':S.status;bot('Hello! Thank you for contacting All Things.\nSteel Cutting Board: Rs. 2,000 with free delivery.\n\nWould you like to order?');say('Lead saved in the Sheet and the bot replied.')}
+function owner(x){S.paused=true;add('o',x);say('Owner replied from the same number. Bot is paused for this chat.')}
+function send(x){x=x.trim();if(!x)return;tab=0;who=='c'?customer(x):owner(x);draw()}
+function follow(){const M=['Just checking, would you like us to reserve your cutting board?','Free delivery is included. Reply YES to order.','Last reminder from us. We are here if you have any questions.'];tab=0;
+ bot(M[S.fu++]);if(S.stage=='offer'||S.stage=='start')S.stage='offer';if(S.fu==3){S.status='Cold';say('No reply after 3 follow-ups: lead marked COLD.')}else say('Follow-up '+S.fu+' of 3 sent. (Time skipped for the demo.)');draw()}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function draw(){
+ $('nav').replaceChildren(...T.map((n,k)=>{const b=el('button',k==tab?'on':'',n);b.onclick=()=>{tab=k;draw()};return b}));
+ const m=$('main');m.replaceChildren();m.style.background=tab==0?'#efe7de':'#f3f3f6';
+ if(tab==0){let prev='';S.log.forEach(([w,x])=>{if(w=='o'&&prev!='o')m.append(el('div','sys','Owner joined from the WhatsApp Business app. Bot paused.'));prev=w;const d=el('div','m'+(w=='c'?'':' me'));if(w!='c')d.append(el('span','tag',w=='b'?'BOT':'OWNER (phone)'));d.append(x);m.append(d)})}
+ if(tab==1){const t=el('table'),row=(a,c)=>{const r=el('tr',c);a.forEach((v,i)=>{const d=el(c=='h'?'th':'td');if(i==3&&c!='h')d.append(el('span','pill '+v.split(' ')[0],v));else d.textContent=v;r.append(d)});t.append(r)};
+  row(['Name','Source','Product','Status'],'h');row(['Bilal','Meta ad','Organiser box','Cold']);row(['Sana','Meta ad','Cookware','Ordered']);if(S.status)row([S.name,'Meta ad','Cutting board',S.status],'new');m.append(t)}
+ if(tab==2)m.append(el('div','card',S.order?'Order #DEMO-1042 (Unfulfilled)\n'+S.details+'\n1 x Steel Cutting Board\nTotal: Rs. 2,000, Cash on Delivery':'No order from this lead yet.'));
+ if(tab==3)m.append(el('div','card',S.status=='Cold'?'Stopped: lead is cold.':S.order?'Stopped: order placed.':S.paused?'Stopped: owner is handling the chat.':!S.status?'Nothing scheduled yet.':S.fu+' of 3 follow-ups sent. They stop as soon as the customer replies.'));
+ m.querySelectorAll('.card').forEach(c=>c.style.whiteSpace='pre-line');m.scrollTop=tab==0?m.scrollHeight:0;
+ const C=[];if(who=='c'){const n=S.order?['Can you deliver before Friday?']:S.stage=='details'?['Ayesha, Karachi, House 12, Gulshan','No, cancel']:S.stage=='confirm'?['CONFIRM','No, cancel']:S.stage=='offer'?['Yes, I want one','Is cash on delivery available?','Maybe later','No, not interested']:['Hi! I saw your ad','What is the price?'];n.forEach(x=>C.push([x,()=>send(x)]));
+  const last=S.log[S.log.length-1];if(last&&last[0]=='b'&&!S.order&&!S.paused&&S.status!='Cold'&&S.fu<3)C.unshift(['Customer is silent \u23e9',follow])}
+ else{['Hi, this is the owner. How can I help?','Yes, we can arrange that for you.'].forEach(x=>C.push([x,()=>send(x)]));if(S.paused)C.unshift(['Hand back to bot',()=>{S.paused=false;who='c';say('Bot is active again.');draw()}])}
+ $('#chips').replaceChildren(...C.map(([n,f])=>{const b=el('button','',n);b.onclick=f;return b}));
+ $('#wc').className=who=='c'?'on':'';$('#wo').className=who=='o'?'on':'';$('#t').placeholder=who=='c'?'Type as customer...':'Type as owner...'}
+$('#wc').onclick=()=>{who='c';draw()};$('#wo').onclick=()=>{who='o';draw()};$('#reset').onclick=reset;
+$('form').onsubmit=e=>{e.preventDefault();send($('#t').value);$('#t').value=''};reset();
 </script></body></html>
